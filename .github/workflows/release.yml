@@ -60,7 +60,7 @@ jobs:
         run: |
           tar -czf "dist/locomora-cli-${{ github.ref_name }}-linux-x86_64.tar.gz" \
             -C AppDir/usr/bin locomora
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: linux
           path: dist/*
@@ -84,7 +84,7 @@ jobs:
           macdeployqt build/app/Locomora.app -dmg
           mkdir -p dist
           mv build/app/Locomora.dmg "dist/Locomora-${{ github.ref_name }}-macos.dmg"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: macos
           path: dist/*
@@ -115,7 +115,7 @@ jobs:
           Copy-Item LICENSE, NOTICE, README.md stage/Locomora/
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Compress-Archive -Path stage/Locomora -DestinationPath "dist/Locomora-${{ github.ref_name }}-windows-x64.zip"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows
           path: dist/*
