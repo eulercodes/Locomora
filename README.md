@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/OWNER/locomora/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/OWNER/locomora/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/eulercodes/Locomora/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/eulercodes/Locomora/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg"></a>
   <img alt="Platforms: Linux, Windows, macOS" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg">
   <img alt="C++20" src="https://img.shields.io/badge/C%2B%2B-20-00599C.svg">
@@ -62,7 +62,7 @@ simulated and real signals** as a first-class feature ([docs/VALIDATION.md](docs
 You need a C++20 compiler, CMake 3.21+ and Ninja. The Qt app additionally needs Qt 6.4 or newer.
 
 ```bash
-git clone https://github.com/OWNER/locomora.git
+git clone https://github.com/eulercodes/Locomora.git
 cd locomora
 
 # Core library, CLI and tests only (no Qt needed)
@@ -131,6 +131,11 @@ packaging/ release packaging files per platform
 - [Data ethics and intended use](docs/DATA_ETHICS.md)
 - [Building from source](docs/BUILDING.md)
 - [Design decisions](docs/DECISIONS.md)
+
+## Authors
+
+- [Ehsan Asgharzadeh](https://github.com/eulercodes)
+- [Maryam Sadoughi](https://github.com/maryamsadoughi)
 
 ## Contributing
 

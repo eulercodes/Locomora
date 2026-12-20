@@ -20,7 +20,7 @@ endif()
 
 set_target_properties(locomora-gui PROPERTIES
   MACOSX_BUNDLE_BUNDLE_NAME "Locomora"
-  MACOSX_BUNDLE_GUI_IDENTIFIER "io.github.owner.locomora"
+  MACOSX_BUNDLE_GUI_IDENTIFIER "io.github.eulercodes.locomora"
   MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
   MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}")
 

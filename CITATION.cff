@@ -5,7 +5,7 @@ type: software
 version: 0.1.0
 date-released: 2026-12-19
 license: Apache-2.0
-repository-code: "https://github.com/OWNER/locomora"
+repository-code: "https://github.com/eulercodes/Locomora"
 abstract: >-
   Locomora is a C++ engine with a command-line tool, a Qt desktop application and
   Python bindings for generating reproducible synthetic walking data and virtual
@@ -18,4 +18,10 @@ keywords:
   - synthetic data
   - biomechanics
 authors:
-  - name: "The Locomora contributors"
+  - family-names: "Asgharzadeh"
+    given-names: "Ehsan"
+    email: "ehsanasgharzadeh.asg@gmail.com"
+    alias: "eulercodes"
+  - family-names: "Sadoughi"
+    given-names: "Maryam"
+    alias: "maryamsadoughi"

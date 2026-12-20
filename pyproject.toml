@@ -9,6 +9,10 @@ description = "Synthetic gait and wearable-sensor simulation for research"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.9"
+authors = [
+  { name = "Ehsan Asgharzadeh", email = "ehsanasgharzadeh.asg@gmail.com" },
+  { name = "Maryam Sadoughi" },
+]
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
   "Intended Audience :: Science/Research",
@@ -19,8 +23,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/OWNER/locomora"
-Issues = "https://github.com/OWNER/locomora/issues"
+Homepage = "https://github.com/eulercodes/Locomora"
+Issues = "https://github.com/eulercodes/Locomora/issues"
 
 [tool.scikit-build]
 wheel.packages = ["python/locomora"]

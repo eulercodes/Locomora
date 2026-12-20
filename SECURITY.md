@@ -9,8 +9,8 @@ Locomora is pre-1.0. Only the latest release receives fixes.
 Please do **not** open a public issue for security problems.
 
 Use GitHub's private vulnerability reporting: open the **Security** tab of this repository and
-choose **Report a vulnerability**. If that is unavailable, contact the maintainers at the address
-listed in the repository profile.
+choose **Report a vulnerability**. If that is unavailable, email
+ehsanasgharzadeh.asg@gmail.com.
 
 Include the affected version, a description, and steps to reproduce. We aim to acknowledge reports
 within 7 days. Because this is a volunteer research project, we cannot promise fix timelines, but

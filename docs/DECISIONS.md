@@ -5,11 +5,11 @@ Each entry: what was decided, why, and what would make us revisit it.
 
 ## D1. Name: Locomora
 
-From *locomotion*. Decided 2026-12-19 by the project owner.
+From *locomotion*. Decided 2026-12-19 by Ehsan Asgharzadeh.
 
 ## D2. License: Apache-2.0 (provisional)
 
-Chosen as a default by the assistant while setting up the repository; the owner had not yet
+Chosen as a default by the assistant while setting up the repository; the authors had not yet
 picked a license. Confirm or change it before the first public release.
 Permissive, with an explicit patent grant, and compatible with dynamic linking of Qt (LGPLv3).
 *Revisit if* a required dependency has a copyleft license that conflicts.

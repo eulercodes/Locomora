@@ -21,5 +21,5 @@ Project skeleton. No simulation yet.
 - GitHub Actions: CI on Linux, Windows and macOS; release packaging workflow.
 - Documentation, issue and pull request templates, banner, logo and social preview.
 
-[Unreleased]: https://github.com/OWNER/locomora/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/OWNER/locomora/releases/tag/v0.1.0
+[Unreleased]: https://github.com/eulercodes/Locomora/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/eulercodes/Locomora/releases/tag/v0.1.0
