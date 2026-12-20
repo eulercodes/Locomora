@@ -59,7 +59,7 @@ jobs:
         if: matrix.qt == 'aqt'
         uses: jurplel/install-qt-action@v4
         with:
-          version: "6.8.*"
+          version: ${{ runner.os == 'macOS' && '6.10.*' || '6.8.*' }}
           arch: ${{ matrix.qt_arch }}
           cache: true
 
