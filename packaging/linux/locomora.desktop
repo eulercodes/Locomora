@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Locomora
+GenericName=Gait and wearable-sensor simulation
+Comment=Synthetic gait and wearable-sensor simulation for research
+Exec=locomora-gui
+Icon=locomora
+Terminal=false
+Categories=Science;Education;

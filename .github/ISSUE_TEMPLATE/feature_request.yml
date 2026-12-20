@@ -1,0 +1,40 @@
+name: Feature request
+description: Suggest an improvement or a new capability.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the research or workflow need, not only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Does it relate to a roadmap milestone?
+      description: See docs/ROADMAP.md.
+      options:
+        - Not sure
+        - 0.2 Kinematic engine
+        - 0.3 Viewer and sensor placement
+        - 0.4 Sim-vs-real comparison
+        - 0.5 Dataset export
+        - 0.6 Body models and randomization
+        - 0.7 Physics backend
+        - Something else
+  - type: checkboxes
+    id: ethics
+    attributes:
+      label: Scope check
+      options:
+        - label: This does not require Locomora to make diagnostic or other medical claims.
+          required: true

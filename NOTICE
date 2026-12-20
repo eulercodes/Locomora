@@ -1,0 +1,14 @@
+Locomora
+Copyright 2026 The Locomora contributors
+
+This product includes software developed by third parties:
+
+- doctest (https://github.com/doctest/doctest), MIT License,
+  Copyright (c) 2016-2023 Viktor Kirilov. Vendored in third_party/doctest
+  and used only for unit tests.
+- PCG random number generator algorithm by Melissa O'Neill
+  (https://www.pcg-random.org), implemented independently in core/src/rng.cpp.
+- Qt 6 (https://www.qt.io), used dynamically under the LGPLv3 by the desktop
+  application. Not distributed in this repository.
+- pybind11 (https://github.com/pybind/pybind11), BSD-3-Clause, used by the
+  optional Python bindings. Not distributed in this repository.

@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    name: clang-format
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install clang-format (pinned)
+        run: pip install clang-format==18.1.8
+      - name: Check formatting
+        run: |
+          find core cli app tests python/src \( -name '*.cpp' -o -name '*.hpp' \) -print0 \
+            | xargs -0 clang-format --dry-run --Werror
+
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Ubuntu 24.04, Qt 6.8
+            os: ubuntu-24.04
+            qt: aqt
+            qt_arch: ""
+          - name: Ubuntu 24.04, distro Qt 6.4
+            os: ubuntu-24.04
+            qt: system
+            qt_arch: ""
+          - name: Windows, MSVC, Qt 6.8
+            os: windows-latest
+            qt: aqt
+            qt_arch: win64_msvc2022_64
+          - name: macOS, Qt 6.8
+            os: macos-latest
+            qt: aqt
+            qt_arch: ""
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt (official builds via aqtinstall)
+        if: matrix.qt == 'aqt'
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.8.*"
+          arch: ${{ matrix.qt_arch }}
+          cache: true
+
+      - name: Install system Qt (Ubuntu packages)
+        if: matrix.qt == 'system'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qt6-base-dev libgl1-mesa-dev
+
+      - name: Install libraries needed by Qt on Linux
+        if: runner.os == 'Linux' && matrix.qt == 'aqt'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1-mesa-dev libxkbcommon-dev libegl1 libfontconfig1
+
+      - name: Set up Ninja
+        uses: seanmiddleditch/gha-setup-ninja@v5
+
+      - name: Set up MSVC environment
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Configure
+        run: cmake --preset ci
+
+      - name: Build
+        run: cmake --build --preset ci
+
+      - name: Test
+        run: ctest --preset ci
+
+  python:
+    name: Python bindings, ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and install
+        run: pip install pytest .
+      - name: Test
+        run: python -m pytest -q
