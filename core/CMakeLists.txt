@@ -6,6 +6,13 @@ configure_file(include/locomora/version.hpp.in
 
 add_library(locomora_core STATIC
   src/rng.cpp
+  src/spline.cpp
+  src/skeleton.cpp
+  src/kinematic.cpp
+  src/imu.cpp
+  src/config.cpp
+  src/simulation.cpp
+  src/dataset.cpp
   src/backend.cpp)
 add_library(Locomora::core ALIAS locomora_core)
 
@@ -21,3 +28,6 @@ install(DIRECTORY include/locomora DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
         FILES_MATCHING PATTERN "*.hpp")
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/include/locomora/version.hpp
         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/locomora)
+
+# Vendored single-header JSON parser (MIT); used only inside the core library sources.
+target_include_directories(locomora_core SYSTEM PRIVATE ${PROJECT_SOURCE_DIR}/third_party)

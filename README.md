@@ -20,10 +20,12 @@ Locomora is a C++20 engine with three front ends: a headless command-line tool, 
 application, and Python bindings. Datasets are reproducible from a configuration file and a
 random seed.
 
-> **Status: pre-alpha (v0.1.0, project skeleton).**
-> The build system, CI, random-number core, backend plug-in mechanism, CLI shell, Qt application
-> shell and Python bindings exist and are tested. The motion engine, virtual sensors and dataset
-> export do **not** exist yet. See the [roadmap](docs/ROADMAP.md).
+> **Status: pre-alpha (v0.2.0, kinematic engine).**
+> You can simulate walks from a JSON configuration, record them with virtual IMUs and write CSV
+> datasets from the command line or Python. The Qt application is still only a shell, there is no
+> viewer yet, and the gait model is a **generic parametric walker that has not been validated
+> against real data** (see [docs/ANTHROPOMETRY.md](docs/ANTHROPOMETRY.md)). See the
+> [roadmap](docs/ROADMAP.md).
 >
 > **Research software. Not a medical device.** Nothing here diagnoses, treats or screens for any
 > condition. See [docs/DATA_ETHICS.md](docs/DATA_ETHICS.md).
@@ -48,12 +50,13 @@ simulated and real signals** as a first-class feature ([docs/VALIDATION.md](docs
 |---|---|
 | Deterministic random core (PCG32, identical across platforms) | working, tested |
 | Motion-backend registry (plug-in point for kinematic and physics backends) | working, tested |
-| CLI: `info`, `backends`, `rng` | working, tested |
+| CLI: `info`, `backends`, `rng`, `example-config`, `run` | working, tested |
 | Qt 6 application shell (menus, about dialog, smoke test) | written; first CI build pending |
-| Python bindings (`Rng`, `list_backends`) | working, tested |
-| Kinematic motion backend, skeleton model | planned, v0.2 |
-| Virtual IMU with noise and mounting variation | planned, v0.2 |
-| Dataset export (HDF5 or Parquet plus JSON metadata) | planned, v0.5 |
+| Python bindings (`Rng`, `simulate_walk`, `run`, ...) | working, tested |
+| Kinematic motion backend, skeleton model, impairments | working, tested; parametric and unvalidated |
+| Virtual IMU with noise, bias, scale, misalignment, quantization, mount jitter | working, tested against analytic cases |
+| JSON configuration (strict) and CSV + JSON dataset output | working, tested |
+| Dataset export (HDF5 or Parquet) | planned, v0.5 |
 | Body randomization (BMI, mass, proportions), skeleton-only or fuller body | planned, v0.6 |
 | Physics backend | planned, v0.7 |
 
@@ -74,6 +77,14 @@ ctest --preset core-only
 ./build/core-only/cli/locomora rng --seed 42 --stream 54 --count 3
 ```
 
+Simulate a dataset (4 sensors on the trunk and pelvis, 2 walks of 20 s):
+
+```bash
+L=./build/core-only/cli/locomora
+$L example-config > config.json     # edit speed, impairments, sensors, seed ...
+$L run config.json --out my-dataset # CSV per walk and sensor, JSON metadata, manifest.json
+```
+
 Everything including the Qt application:
 
 ```bash
@@ -90,6 +101,15 @@ Python bindings:
 ```bash
 pip install .            # builds the native core with scikit-build-core
 python -c "import locomora; print(locomora.__version__)"
+```
+
+```python
+import json, locomora
+cfg = json.loads(locomora.default_config_json())
+cfg["impairment"]["step_length_asymmetry"] = 0.1
+walk = locomora.simulate_walk(json.dumps(cfg), walk_index=0)
+walk["sensors"]["sternum"]["accel"]      # numpy array (N, 3), m/s^2
+walk["diagnostics"]["stride_time_cv"]
 ```
 
 Platform notes and troubleshooting: [docs/BUILDING.md](docs/BUILDING.md).

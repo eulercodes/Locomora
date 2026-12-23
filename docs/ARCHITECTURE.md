@@ -17,17 +17,17 @@ without a GUI, and every front end is a thin layer over it.
                   +-----------------------------+-----------------------------+
                   |                             |                             |
           +-------v-------+            +--------v--------+           +--------v--------+
-          | Rng (PCG32)   |            | MotionBackend   |           | (planned)       |
-          | split streams |            | + registry      |           | sensor, dataset |
+          | Rng (PCG32)   |            | MotionBackend   |           | virtual IMU,    |
+          | split streams |            | + registry      |           | config, dataset |
           +---------------+            +--------+--------+           +-----------------+
                                                 |
                                   +-------------+-------------+
                                   |                           |
                           kinematic backend            physics backend
-                          (planned, 0.2)               (planned, 0.7)
+                          (0.2)                        (planned, 0.7)
 ```
 
-## Data flow (target design)
+## Data flow
 
 1. A **configuration** (body parameters, impairments, sensor mounts, seed) is loaded.
 2. A **motion backend** produces a trajectory: segment poses over time for one walk.
@@ -74,9 +74,22 @@ Labels come from the configuration itself (which impairment, which severity), so
 | `_locomora` | Python extension module | core, pybind11 |
 | `locomora_tests` | unit tests | core, doctest (vendored) |
 
+## Modules (0.2)
+
+| Header | Role |
+|---|---|
+| `math.hpp`, `spline.hpp` | vectors, quaternions, periodic splines |
+| `skeleton.hpp`, `trajectory.hpp` | body dimensions and segment poses over time |
+| `walk.hpp`, `backend.hpp`, `kinematic.hpp` | walk parameters, backend interface, kinematic backend |
+| `imu.hpp` | virtual IMU and error model |
+| `config.hpp` | strict JSON configuration |
+| `simulation.hpp`, `dataset.hpp` | one walk end to end; CSV and JSON output |
+
+Walk `i` of a configuration uses `Rng(seed).split(i)`, split further for the motion, the sensor
+placement jitter and each sensor. Any walk can therefore be regenerated alone.
+
 ## Planned extension points
 
-- `MotionBackend::generate(...)` (0.2): produce a trajectory from body and walk parameters.
-- Sensor models (0.2): virtual IMU, plus later pendant and garment dynamics.
+- Sensor models: pendant and garment dynamics (later).
 - Dataset writers (0.5): HDF5 or Parquet plus JSON metadata. See [DATA_FORMAT.md](DATA_FORMAT.md).
 - Body models (0.6): skeleton-only and fuller-body modes. See [ROADMAP.md](ROADMAP.md).

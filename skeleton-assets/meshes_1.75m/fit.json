@@ -1,0 +1,334 @@
+{
+  "height_m": 1.75,
+  "model_height_m": 1.7499,
+  "uniform_scale": 1.0,
+  "assembled_no_arms_height_m": 1.7497,
+  "assembled_lowest_point_m": 0.0003,
+  "units": "metres; segment frames x forward, y left, z up; standing pose = identity",
+  "joints_model_units": {
+    "hip": [
+      8.2,
+      6.1,
+      124.3
+    ],
+    "knee": [
+      6.45,
+      7.4,
+      84.8
+    ],
+    "ankle": [
+      3.7,
+      6.1,
+      37.0
+    ],
+    "neck": [
+      0.5,
+      3.0,
+      175.0
+    ]
+  },
+  "groups": {
+    "pelvis": {
+      "parts": [
+        "pelvis"
+      ],
+      "origin_joint": "hip_mid",
+      "scale": [
+        1.0000458002630257,
+        1.0670731707317076,
+        1.0000458002630257
+      ],
+      "triangles": 17410,
+      "local_bbox_min": [
+        -0.0797,
+        -0.1267,
+        -0.0577
+      ],
+      "local_bbox_max": [
+        0.0772,
+        0.1386,
+        0.1454
+      ]
+    },
+    "trunk": {
+      "parts": [
+        "spine-low",
+        "ribcage",
+        "shoulder-l",
+        "shoulder-r"
+      ],
+      "origin_joint": "hip_mid",
+      "scale": [
+        1.0000458002630257,
+        1.0000458002630257,
+        0.9940828402366861
+      ],
+      "triangles": 73220,
+      "local_bbox_min": [
+        -0.0639,
+        -0.1806,
+        0.1
+      ],
+      "local_bbox_max": [
+        0.1314,
+        0.2006,
+        0.5842
+      ]
+    },
+    "head": {
+      "parts": [
+        "skull",
+        "neck"
+      ],
+      "origin_joint": "neck",
+      "scale": [
+        1.0000458002630257,
+        1.0000458002630257,
+        1.0546518542995835
+      ],
+      "triangles": 30040,
+      "local_bbox_min": [
+        -0.0515,
+        -0.0549,
+        0.0448
+      ],
+      "local_bbox_max": [
+        0.1627,
+        0.0881,
+        0.3185
+      ]
+    },
+    "thigh_left": {
+      "parts": [
+        "thigh-l"
+      ],
+      "origin_joint": "hip_l",
+      "scale": [
+        1.0000458002630257,
+        1.0000458002630257,
+        1.0854430379746836
+      ],
+      "triangles": 8250,
+      "local_bbox_min": [
+        -0.0497,
+        -0.0603,
+        -0.4744
+      ],
+      "local_bbox_max": [
+        0.0251,
+        0.0606,
+        0.026
+      ]
+    },
+    "thigh_right": {
+      "parts": [
+        "thigh-r"
+      ],
+      "origin_joint": "hip_r",
+      "scale": [
+        1.0000458002630257,
+        1.0000458002630257,
+        1.0854430379746836
+      ],
+      "triangles": 8260,
+      "local_bbox_min": [
+        -0.0496,
+        -0.0606,
+        -0.4744
+      ],
+      "local_bbox_max": [
+        0.0251,
+        0.0603,
+        0.026
+      ]
+    },
+    "shank_left": {
+      "parts": [
+        "shin-l"
+      ],
+      "origin_joint": "knee_l",
+      "scale": [
+        1.0000458002630257,
+        1.0000458002630257,
+        0.9006276150627617
+      ],
+      "triangles": 7812,
+      "local_bbox_min": [
+        -0.0318,
+        -0.0557,
+        -0.4146
+      ],
+      "local_bbox_max": [
+        0.0394,
+        0.0532,
+        -0.0315
+      ]
+    },
+    "shank_right": {
+      "parts": [
+        "shin-r"
+      ],
+      "origin_joint": "knee_r",
+      "scale": [
+        1.0000458002630257,
+        1.0000458002630257,
+        0.9006276150627617
+      ],
+      "triangles": 7806,
+      "local_bbox_min": [
+        -0.0318,
+        -0.0532,
+        -0.4146
+      ],
+      "local_bbox_max": [
+        0.0394,
+        0.0557,
+        -0.0315
+      ]
+    },
+    "foot_left": {
+      "parts": [
+        "foot-l"
+      ],
+      "origin_joint": "ankle_l",
+      "scale": [
+        1.176991150442478,
+        1.0000458002630257,
+        1.0000458002630257
+      ],
+      "triangles": 8900,
+      "local_bbox_min": [
+        -0.0684,
+        -0.027,
+        -0.0679
+      ],
+      "local_bbox_max": [
+        0.1979,
+        0.0445,
+        0.0534
+      ]
+    },
+    "foot_right": {
+      "parts": [
+        "foot-r"
+      ],
+      "origin_joint": "ankle_r",
+      "scale": [
+        1.176991150442478,
+        1.0000458002630257,
+        1.0000458002630257
+      ],
+      "triangles": 8900,
+      "local_bbox_min": [
+        -0.0684,
+        -0.0445,
+        -0.0679
+      ],
+      "local_bbox_max": [
+        0.1979,
+        0.027,
+        0.0534
+      ]
+    },
+    "arm_left": {
+      "parts": [
+        "humerus-l",
+        "forearm-l",
+        "hand-l"
+      ],
+      "origin_joint": "shoulder_l",
+      "scale": [
+        1.0000458002630257,
+        1.0000458002630257,
+        1.0000458002630257
+      ],
+      "triangles": 17248,
+      "local_bbox_min": [
+        -0.0312,
+        -0.025,
+        -0.4272
+      ],
+      "local_bbox_max": [
+        0.5688,
+        0.1159,
+        0.0314
+      ]
+    },
+    "arm_right": {
+      "parts": [
+        "humerus-r",
+        "forearm-r",
+        "hand-r"
+      ],
+      "origin_joint": "shoulder_r",
+      "scale": [
+        1.0000458002630257,
+        1.0000458002630257,
+        1.0000458002630257
+      ],
+      "triangles": 17252,
+      "local_bbox_min": [
+        -0.0312,
+        -0.1163,
+        -0.4272
+      ],
+      "local_bbox_max": [
+        0.5687,
+        0.0246,
+        0.0314
+      ]
+    }
+  },
+  "origins_standing_m": {
+    "hip_mid": [
+      0.0,
+      0.0,
+      0.9275
+    ],
+    "hip_l": [
+      0.0,
+      0.0875,
+      0.9275
+    ],
+    "hip_r": [
+      0.0,
+      -0.0875,
+      0.9275
+    ],
+    "knee_l": [
+      0.0,
+      0.0875,
+      0.4988
+    ],
+    "knee_r": [
+      0.0,
+      -0.0875,
+      0.4988
+    ],
+    "ankle_l": [
+      0.0,
+      0.0875,
+      0.0682
+    ],
+    "ankle_r": [
+      0.0,
+      -0.0875,
+      0.0682
+    ],
+    "neck": [
+      0.0,
+      0.0,
+      1.4315
+    ],
+    "shoulder_l": [
+      0.0158,
+      0.1788,
+      1.4315
+    ],
+    "shoulder_r": [
+      0.0158,
+      -0.1584,
+      1.4315
+    ]
+  }
+}

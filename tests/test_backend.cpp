@@ -12,6 +12,10 @@ class DummyBackend final : public locomora::MotionBackend {
   [[nodiscard]] locomora::BackendInfo info() const override {
     return {"dummy", "Dummy backend", "Used only in tests", false};
   }
+  [[nodiscard]] locomora::GeneratedWalk generate(const locomora::WalkRequest&,
+                                                 const locomora::Rng&) const override {
+    return {};
+  }
 };
 
 std::unique_ptr<locomora::MotionBackend> make_dummy() { return std::make_unique<DummyBackend>(); }
@@ -52,4 +56,13 @@ TEST_CASE("backend registry rejects invalid registrations") {
 
 TEST_CASE("the global registry is a single shared instance") {
   CHECK(&locomora::BackendRegistry::instance() == &locomora::BackendRegistry::instance());
+}
+
+TEST_CASE("the global registry contains the built-in kinematic backend") {
+  const auto ids = locomora::BackendRegistry::instance().ids();
+  REQUIRE(ids.size() == 1U);
+  CHECK(ids[0] == "kinematic");
+  const auto backend = locomora::BackendRegistry::instance().create("kinematic");
+  REQUIRE(backend != nullptr);
+  CHECK_FALSE(backend->info().physics_based);
 }

@@ -59,3 +59,23 @@ CI additionally builds against current Qt 6.8 LTS.
 
 Locomora produces data and tools for research. It makes no diagnostic claims.
 See [DATA_ETHICS.md](DATA_ETHICS.md).
+
+## D11. Plan the feet, solve the legs
+
+The first kinematic prototype drove hip, knee and ankle from hand-drawn angle curves. Feet then
+slid or floated in double support and a leg-length difference broke the pelvis height. The backend
+now prescribes the pelvis path and the foot trajectories and solves the legs with two-bone IK, so
+planted feet are exact by construction. The price is that joint-angle curves are an output, not
+an input, and some come out larger than typical (see ANTHROPOMETRY.md).
+*Revisit if* validation against real data shows the joint angles matter for the signals.
+
+## D12. Vendored nlohmann/json, strict configs
+
+Configuration is JSON through a vendored single-header parser (MIT), so builds need no package
+manager. Unknown keys are errors: a misspelled impairment must not silently produce a healthy walk.
+
+## D13. Simulate fast, decimate, then add errors
+
+The IMU signals are computed at 1 kHz from the trajectory, averaged over each output period, and
+only then corrupted with noise and errors. Noise therefore has the density the config states at
+the output rate.

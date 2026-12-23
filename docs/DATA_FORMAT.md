@@ -1,7 +1,30 @@
-# Dataset format (draft)
+# Dataset format
 
-> **Status: draft.** Nothing writes this format yet; it is specified now so the engine is built
-> toward it. It will be frozen at 1.0. Until then, files carry a `format_version` and may change.
+> **Status: two parts.** Version 1 below is **what 0.2 writes today** (CSV and JSON). The longer
+> specification after it is the **draft target** for HDF5 or Parquet output (0.5) and is not
+> implemented. Formats are frozen at 1.0; until then files carry a `format_version`.
+
+## Format version 1 (written by 0.2)
+
+```
+dataset/
+  manifest.json                 format_version, locomora_version, synthetic, walk count,
+                                the full config that produced it, list of walk files
+  walk_0000.json                walk diagnostics and the sensor placements actually used
+                                (after jitter): segment, offset (m), rotation (w, x, y, z)
+  walk_0000_<sensor>.csv        t_s, ax_mps2, ay_mps2, az_mps2, gx_rads, gy_rads, gz_rads
+```
+
+- Accelerometer values are specific force in the sensor frame (gravity included, +g up at
+  rest); gyroscope values are angular rate in the sensor frame.
+- `manifest.json` is written last; a directory without it is an incomplete dataset.
+- Regenerate walk `i` from the config in the manifest: same config and same Locomora version
+  give byte-identical files on the same platform. Across platforms the random normal draws may
+  differ in the last bits (see ARCHITECTURE.md).
+- No subject identity, labels or body parameters are written yet; they arrive with 0.5/0.6.
+  The impairment values used are in the manifest config.
+
+## Draft target (0.5)
 
 ## Goals
 

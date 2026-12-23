@@ -8,6 +8,10 @@
 #include <string_view>
 #include <vector>
 
+#include "locomora/rng.hpp"
+#include "locomora/trajectory.hpp"
+#include "locomora/walk.hpp"
+
 namespace locomora {
 
 /// Static description of a motion backend.
@@ -18,14 +22,16 @@ struct BackendInfo {
   bool physics_based = false;  ///< false for kinematic replay, true for physics engines
 };
 
-/// A source of body motion. Concrete backends (kinematic replay first,
-/// physics-based later) implement this interface and register themselves in
-/// the BackendRegistry, so the rest of the engine never depends on a
-/// particular simulator.
-///
-/// The motion-generating methods are added together with the skeleton and
-/// trajectory types in milestone 0.2; this milestone fixes only the plug-in
-/// mechanism.
+/// Output of a motion backend: the motion plus measurements taken on it.
+struct GeneratedWalk {
+  Trajectory trajectory;
+  WalkDiagnostics diagnostics;
+};
+
+/// A source of body motion. Concrete backends (kinematic first, physics-based
+/// later) implement this interface and register themselves in the
+/// BackendRegistry, so the rest of the engine never depends on a particular
+/// simulator.
 class MotionBackend {
  public:
   MotionBackend() = default;
@@ -34,6 +40,14 @@ class MotionBackend {
   virtual ~MotionBackend() = default;
 
   [[nodiscard]] virtual BackendInfo info() const = 0;
+
+  /// Generates one walk. All randomness must come from `rng` (never from the
+  /// clock or global state), so the result is a pure function of
+  /// (request, rng state). `rng` is not modified; backends derive their own
+  /// streams with Rng::split(). Throws std::invalid_argument for an invalid
+  /// request.
+  [[nodiscard]] virtual GeneratedWalk generate(const WalkRequest& request,
+                                               const Rng& rng) const = 0;
 };
 
 /// Name -> factory map for motion backends.
@@ -44,7 +58,7 @@ class BackendRegistry {
  public:
   using Factory = std::function<std::unique_ptr<MotionBackend>()>;
 
-  /// Process-wide registry.
+  /// Process-wide registry. It already contains the built-in backends ("kinematic").
   static BackendRegistry& instance();
 
   /// Registers a factory under `id`. Returns false (and changes nothing) if

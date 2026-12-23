@@ -2,6 +2,13 @@
 add_executable(locomora_tests
   test_main.cpp
   test_rng.cpp
+  test_math.cpp
+  test_spline.cpp
+  test_skeleton.cpp
+  test_kinematic.cpp
+  test_imu.cpp
+  test_config.cpp
+  test_simulation.cpp
   test_backend.cpp
   test_version.cpp)
 target_include_directories(locomora_tests SYSTEM PRIVATE ${PROJECT_SOURCE_DIR}/third_party/doctest)
@@ -20,4 +27,9 @@ if(TARGET locomora)
     PASS_REGULAR_EXPRESSION "^${PROJECT_VERSION}")
   add_test(NAME cli_unknown_command COMMAND locomora definitely-not-a-command)
   set_tests_properties(cli_unknown_command PROPERTIES WILL_FAIL TRUE)
+  add_test(NAME cli_example_config COMMAND locomora example-config)
+  set_tests_properties(cli_example_config PROPERTIES
+    PASS_REGULAR_EXPRESSION "\"backend\": \"kinematic\".*\"sternum\"")
+  add_test(NAME cli_run_bad_config COMMAND locomora run does-not-exist.json --out locomora_unused)
+  set_tests_properties(cli_run_bad_config PROPERTIES WILL_FAIL TRUE)
 endif()

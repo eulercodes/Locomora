@@ -3,7 +3,7 @@
 Dates are intentionally absent. Each milestone has an **exit criterion**; we move on when it is
 met, not when a calendar says so.
 
-## 0.1 Project skeleton (this release)
+## 0.1 Project skeleton (released)
 
 Build system, CI on Linux/Windows/macOS, deterministic RNG, backend registry, CLI shell, Qt
 shell, Python bindings, documentation, repository health files.
@@ -11,7 +11,10 @@ shell, Python bindings, documentation, repository health files.
 *Exit criterion:* CI is green on all three operating systems, including the Qt build and the GUI
 smoke test.
 
-## 0.2 Kinematic engine
+## 0.2 Kinematic engine (this release)
+
+*Status:* implemented. Differences from the plan: no replay of public gait data yet (a parametric
+walker only), and the Qt side is untouched. The walker is unvalidated against real data.
 
 - Skeleton model (segments, joints, anthropometric defaults) and trajectory type.
 - Kinematic backend: parametric walking cycle and replay of public gait data, with controlled

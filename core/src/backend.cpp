@@ -3,10 +3,16 @@
 
 #include <utility>
 
+#include "locomora/kinematic.hpp"
+
 namespace locomora {
 
 BackendRegistry& BackendRegistry::instance() {
-  static BackendRegistry registry;
+  static BackendRegistry registry = [] {
+    BackendRegistry r;
+    r.add("kinematic", [] { return std::make_unique<KinematicBackend>(); });
+    return r;
+  }();
   return registry;
 }
 

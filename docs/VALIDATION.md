@@ -2,7 +2,7 @@
 
 Simulated data is only useful if we know how far it is from real data. This page defines how
 Locomora and projects built on it should measure that, and how models trained on synthetic data
-should be evaluated. It is a plan: the tooling arrives with milestones 0.3 and 0.4.
+should be evaluated. The analytical checks in 1.1 exist since 0.2; the rest arrives with milestones 0.3 and 0.4.
 
 ## 1. Validate the simulator
 

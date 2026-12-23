@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 # NOTE: keep the version on this exact line; pyproject.toml reads it with a regex.
-project(Locomora VERSION 0.1.0
+project(Locomora VERSION 0.2.0
         DESCRIPTION "Synthetic gait and wearable-sensor simulation for research"
         HOMEPAGE_URL "https://github.com/eulercodes/Locomora"
         LANGUAGES CXX)

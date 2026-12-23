@@ -6,6 +6,10 @@ This product includes software developed by third parties:
 - doctest (https://github.com/doctest/doctest), MIT License,
   Copyright (c) 2016-2023 Viktor Kirilov. Vendored in third_party/doctest
   and used only for unit tests.
+- nlohmann/json (https://github.com/nlohmann/json), MIT License,
+  Copyright (c) 2013-2022 Niels Lohmann. Vendored in third_party/nlohmann
+  (license text in third_party/nlohmann/LICENSE.MIT) and used to read and write
+  configuration and metadata.
 - PCG random number generator algorithm by Melissa O'Neill
   (https://www.pcg-random.org), implemented independently in core/src/rng.cpp.
 - Qt 6 (https://www.qt.io), used dynamically under the LGPLv3 by the desktop

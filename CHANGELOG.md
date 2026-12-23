@@ -6,6 +6,35 @@ follows [Semantic Versioning](https://semver.org/) (pre-1.0: minor versions may 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
+Kinematic engine: simulate walks, record them with virtual IMUs, write datasets.
+
+### Added
+- Skeleton model (9 segments) with anthropometric proportions, **not verified against primary
+  sources** (see `docs/ANTHROPOMETRY.md`), and a trajectory type.
+- Kinematic motion backend (`"kinematic"`): pelvis path, planted feet, cubic swing arcs and
+  two-bone IK legs; controls for speed, cadence, stride variability and trunk sway; impairments
+  for step-time asymmetry, step-length asymmetry, leg-length difference and swing clearance.
+- Walk diagnostics (stride statistics, contact slip, swing clearance, IK clamping).
+- Virtual IMU: specific force and angular rate from the trajectory, boxcar decimation, white
+  noise, bias and bias random walk, scale error, misalignment, saturation, quantization, and
+  per-walk mount jitter. Checked against analytic cases (rest, rotation, translation,
+  sinusoid, O(h^2) convergence).
+- Strict JSON configuration (unknown keys rejected) and `locomora example-config` / `locomora run`.
+- Dataset writer: `manifest.json`, one JSON and one CSV per walk and sensor (format version 1).
+- Python: `simulate_walk`, `run`, `default_config_json` (numpy arrays); `numpy` is now a dependency.
+- Vendored nlohmann/json 3.11.3 (MIT).
+
+### Changed
+- `list_backends()` and `locomora backends` now report `kinematic`.
+- `MotionBackend` gained `generate(...)`.
+
+### Known limitations
+- The gait is a generic parametric model that has not been compared with real data. Pelvis
+  vertical range and peak hip/knee flexion are higher than typical reports.
+- No Qt viewer yet; the Qt application remains a shell.
+
 ## [0.1.0] - 2026-12-19
 
 Project skeleton. No simulation yet.
@@ -21,5 +50,6 @@ Project skeleton. No simulation yet.
 - GitHub Actions: CI on Linux, Windows and macOS; release packaging workflow.
 - Documentation, issue and pull request templates, banner, logo and social preview.
 
-[Unreleased]: https://github.com/eulercodes/Locomora/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/eulercodes/Locomora/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/eulercodes/Locomora/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/eulercodes/Locomora/releases/tag/v0.1.0

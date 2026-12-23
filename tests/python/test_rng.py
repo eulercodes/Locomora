@@ -33,4 +33,4 @@ def test_uniform_range_and_properties():
 
 def test_version_and_backends():
     assert isinstance(locomora.__version__, str) and locomora.__version__.count(".") == 2
-    assert locomora.list_backends() == []
+    assert locomora.list_backends() == ["kinematic"]

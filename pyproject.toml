@@ -9,6 +9,7 @@ description = "Synthetic gait and wearable-sensor simulation for research"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.9"
+dependencies = ["numpy>=1.21"]
 authors = [
   { name = "Ehsan Asgharzadeh", email = "ehsanasgharzadeh.asg@gmail.com" },
   { name = "Maryam Sadoughi" },
