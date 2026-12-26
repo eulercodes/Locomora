@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "locomora/backend.hpp"
 
+#include <memory>
+#include <string>
+#include <string_view>
 #include <utility>
+#include <vector>
 
 #include "locomora/kinematic.hpp"
 

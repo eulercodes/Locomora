@@ -2,6 +2,7 @@
 #include "locomora/rng.hpp"
 
 #include <cmath>
+#include <cstdint>
 
 namespace locomora {
 namespace {

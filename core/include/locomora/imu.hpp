@@ -10,6 +10,7 @@
 /// Both are computed at the (high) simulation rate, averaged over each IMU sample period
 /// (boxcar, like an anti-alias filter), and then corrupted by a simple error model.
 
+#include <cstddef>
 #include <string>
 #include <vector>
 

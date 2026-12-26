@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "locomora/simulation.hpp"
 
+#include <cstddef>
+#include <cstdint>
+#include <stdexcept>
+#include <utility>
+
 #include "locomora/backend.hpp"
 
 namespace locomora {

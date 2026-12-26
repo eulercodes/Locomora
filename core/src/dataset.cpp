@@ -1,10 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "locomora/dataset.hpp"
 
+#include <cstddef>
 #include <cstdio>
+#include <filesystem>
 #include <fstream>
+#include <functional>
 #include <nlohmann/json.hpp>
 #include <stdexcept>
+#include <string>
+#include <system_error>
 
 #include "locomora/version.hpp"
 

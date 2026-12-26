@@ -2,8 +2,14 @@
 #include "locomora/config.hpp"
 
 #include <cmath>
+#include <cstddef>
+#include <cstdint>
 #include <nlohmann/json.hpp>
 #include <set>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
 
 #include "locomora/skeleton.hpp"
 
