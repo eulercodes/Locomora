@@ -60,6 +60,17 @@ simulated and real signals** as a first-class feature ([docs/VALIDATION.md](docs
 | Body randomization (BMI, mass, proportions), skeleton-only or fuller body | planned, v0.6 |
 | Physics backend | planned, v0.7 |
 
+## What it produces
+
+![Virtual IMU signals from simulate_walk(): a healthy-like walk and an asymmetric walk, with their spectra](docs/images/example-signals.png)
+
+*Synthetic sternum-IMU signals from `locomora.simulate_walk()` (regenerate with
+`tools/make_example_figure.py`). The step-time asymmetry in the right-hand walk adds a stride-rate
+component and extra harmonics. These are model outputs, not measurements; see
+[docs/ANTHROPOMETRY.md](docs/ANTHROPOMETRY.md) for what the model gets wrong.* A screenshot of the
+Qt application is produced by CI (artifact `locomora-app-screenshot`); at 0.2 the window is still
+a placeholder, the viewer comes in 0.3.
+
 ## Quick start
 
 You need a C++20 compiler, CMake 3.21+ and Ninja. The Qt app additionally needs Qt 6.4 or newer.

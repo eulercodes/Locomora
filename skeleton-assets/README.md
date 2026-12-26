@@ -1,6 +1,17 @@
 # Locomora skeleton meshes (real size)
 
-Derived from [Poseable Human Skeleton, display, 1/10th scale model](https://www.printables.com/model/740278-poseable-human-skeleton-display-110th-scale).
+Derived from "Poseable Human Skeleton, display, 1/10th scale model" (the STL parts you supplied).
+
+**Source:** https://www.printables.com/model/740278-poseable-human-skeleton-display-110th-scale
+by "Ugly Robot" (Printables user UglyRobot_801368; the page says it was imported from
+Thingiverse and credits NIH.gov for the CT scan and "falanx" for a bottlecap model).
+
+**License status: not stated.** The model page names no Creative Commons license, only
+Printables' general terms, and the archive contained no license or attribution file. Until the
+license of the original model is confirmed and allows redistribution under Apache-2.0 terms (or
+you get the author's permission), do **not** commit these meshes or the original STL files to the
+public repository. The tool in `tools/` is original code and can be committed; the meshes should
+be regenerated locally from the STL files instead.
 
 ## What was done
 

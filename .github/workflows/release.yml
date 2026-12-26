@@ -24,7 +24,7 @@ jobs:
     name: Linux (AppImage + CLI tarball)
     runs-on: ubuntu-22.04 # older glibc keeps the AppImage usable on more distributions
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
       - uses: jurplel/install-qt-action@v4
         with:
           version: ${{ runner.os == 'macOS' && '6.10.*' || env.QT_VERSION }}
@@ -34,7 +34,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libgl1-mesa-dev libxkbcommon-dev libegl1 libfontconfig1 \
             libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xkb1 libxkbcommon-x11-0
-      - uses: seanmiddleditch/gha-setup-ninja@v6
+      - uses: seanmiddleditch/gha-setup-ninja@v5
       - name: Build and stage
         run: |
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
@@ -60,7 +60,7 @@ jobs:
         run: |
           tar -czf "dist/locomora-cli-${{ github.ref_name }}-linux-x86_64.tar.gz" \
             -C AppDir/usr/bin locomora
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v4
         with:
           name: linux
           path: dist/*
@@ -69,12 +69,12 @@ jobs:
     name: macOS (dmg)
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
       - uses: jurplel/install-qt-action@v4
         with:
           version: ${{ runner.os == 'macOS' && '6.10.*' || env.QT_VERSION }}
           cache: true
-      - uses: seanmiddleditch/gha-setup-ninja@v6
+      - uses: seanmiddleditch/gha-setup-ninja@v5
       - name: Build
         run: |
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DLOCOMORA_BUILD_TESTS=OFF
@@ -84,7 +84,7 @@ jobs:
           macdeployqt build/app/Locomora.app -dmg
           mkdir -p dist
           mv build/app/Locomora.dmg "dist/Locomora-${{ github.ref_name }}-macos.dmg"
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v4
         with:
           name: macos
           path: dist/*
@@ -93,13 +93,13 @@ jobs:
     name: Windows (zip)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
       - uses: jurplel/install-qt-action@v4
         with:
           version: ${{ runner.os == 'macOS' && '6.10.*' || env.QT_VERSION }}
           arch: win64_msvc2022_64
           cache: true
-      - uses: seanmiddleditch/gha-setup-ninja@v6
+      - uses: seanmiddleditch/gha-setup-ninja@v5
       - uses: ilammy/msvc-dev-cmd@v1
       - name: Build
         run: |
@@ -115,7 +115,7 @@ jobs:
           Copy-Item LICENSE, NOTICE, README.md stage/Locomora/
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Compress-Archive -Path stage/Locomora -DestinationPath "dist/Locomora-${{ github.ref_name }}-windows-x64.zip"
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v4
         with:
           name: windows
           path: dist/*
@@ -128,7 +128,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@v4
         with:
           path: dist
           merge-multiple: true

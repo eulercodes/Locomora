@@ -10,6 +10,10 @@ This product includes software developed by third parties:
   Copyright (c) 2013-2022 Niels Lohmann. Vendored in third_party/nlohmann
   (license text in third_party/nlohmann/LICENSE.MIT) and used to read and write
   configuration and metadata.
+- Skeleton meshes in assets/models/skeleton, derived from "Poseable Human Skeleton, display,
+  1/10th scale model" by Ugly Robot
+  (https://www.printables.com/model/740278-poseable-human-skeleton-display-110th-scale),
+  MIT License (text in assets/models/skeleton/LICENSE-MODEL.md).
 - PCG random number generator algorithm by Melissa O'Neill
   (https://www.pcg-random.org), implemented independently in core/src/rng.cpp.
 - Qt 6 (https://www.qt.io), used dynamically under the LGPLv3 by the desktop

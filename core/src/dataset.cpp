@@ -22,15 +22,21 @@ void write_text(const fs::path& path, const std::string& text) {
 }
 
 void write_csv(const fs::path& path, const ImuSamples& s) {
-  std::FILE* f = std::fopen(path.string().c_str(), "wb");
-  if (f == nullptr) throw std::runtime_error("cannot open for writing: " + path.string());
-  std::fputs("t_s,ax_mps2,ay_mps2,az_mps2,gx_rads,gy_rads,gz_rads\n", f);
+  std::ofstream f(path, std::ios::binary);
+  if (!f) throw std::runtime_error("cannot open for writing: " + path.string());
+  f << "t_s,ax_mps2,ay_mps2,az_mps2,gx_rads,gy_rads,gz_rads\n";
+  char line[256];
   for (std::size_t i = 0; i < s.size(); ++i) {
-    std::fprintf(f, "%.6f,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g\n", static_cast<double>(i) / s.rate_hz,
-                 s.accel[i].x, s.accel[i].y, s.accel[i].z, s.gyro[i].x, s.gyro[i].y, s.gyro[i].z);
+    const int len = std::snprintf(line, sizeof line, "%.6f,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g\n",
+                                  static_cast<double>(i) / s.rate_hz, s.accel[i].x, s.accel[i].y,
+                                  s.accel[i].z, s.gyro[i].x, s.gyro[i].y, s.gyro[i].z);
+    if (len <= 0 || static_cast<std::size_t>(len) >= sizeof line) {
+      throw std::runtime_error("formatting failed: " + path.string());
+    }
+    f.write(line, len);
   }
-  const bool ok = std::fclose(f) == 0;
-  if (!ok) throw std::runtime_error("write failed: " + path.string());
+  f.close();
+  if (!f) throw std::runtime_error("write failed: " + path.string());
 }
 
 }  // namespace

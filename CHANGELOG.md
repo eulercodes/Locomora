@@ -6,6 +6,22 @@ follows [Semantic Versioning](https://semver.org/) (pre-1.0: minor versions may 
 
 ## [Unreleased]
 
+### Fixed
+- Windows (MSVC): the CSV writer used `fopen`, which `/W4 /WX` rejects (C4996); it now uses a
+  standard stream.
+- Step-time asymmetry produced jumps of about 5 m/s^2 in the vertical trunk acceleration twice
+  per stride (the two pelvis-height dips stopped cancelling at their edges). The dip profile is
+  now smooth for any asymmetry; a regression test checks it.
+- The double-support pelvis height is sized from the shorter leg, and `ik_clamped_fraction` now
+  counts only reach errors above 2 mm.
+
+### Added
+- Real-size skeleton meshes (`assets/models/skeleton`, MIT, see NOTICE) and the script that
+  fits them to a subject height (`tools/prepare_skeleton_mesh.py`).
+- `locomora-gui --screenshot FILE` renders the main window to a PNG; CI uploads one from the
+  Linux Qt 6.8 job.
+- `tools/make_example_figure.py` and `docs/images/example-signals.png`.
+
 ## [0.2.0] - 2026-12-22
 
 Kinematic engine: simulate walks, record them with virtual IMUs, write datasets.

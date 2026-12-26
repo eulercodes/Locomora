@@ -2,6 +2,7 @@
 #include <QApplication>
 #include <QCommandLineOption>
 #include <QCommandLineParser>
+#include <QPixmap>
 #include <QString>
 #include <QTimer>
 
@@ -23,6 +24,11 @@ int main(int argc, char* argv[]) {
       QStringLiteral("smoke-test"),
       QStringLiteral("Create and show the main window, then exit with status 0 (used by CI)."));
   parser.addOption(smoke_option);
+  const QCommandLineOption screenshot_option(
+      QStringLiteral("screenshot"),
+      QStringLiteral("Render the main window to a PNG file, then exit (used by CI)."),
+      QStringLiteral("file"));
+  parser.addOption(screenshot_option);
   parser.process(app);
 
   locomora::gui::MainWindow window;
@@ -30,6 +36,13 @@ int main(int argc, char* argv[]) {
 
   if (parser.isSet(smoke_option)) {
     QTimer::singleShot(0, &app, &QCoreApplication::quit);
+  }
+  if (parser.isSet(screenshot_option)) {
+    const QString path = parser.value(screenshot_option);
+    QTimer::singleShot(200, &window, [&window, path] {
+      const bool saved = window.grab().save(path);
+      QCoreApplication::exit(saved ? 0 : 1);
+    });
   }
   return QApplication::exec();
 }

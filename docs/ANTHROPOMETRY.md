@@ -63,13 +63,19 @@ From the unit tests and the diagnostics written with every walk:
 | Pelvis vertical range | about 7 cm | **higher than typical reports** (a few cm) |
 | Knee flexion range | about 4 to 76 degrees | peak is on the high side of typical values |
 | Peak hip flexion | about 45 degrees | **higher than typical values** (around 30) |
-| IK clamped fraction | about 0.01 % | |
+| IK clamped fraction | 0 % | frames where the ankle target was missed by more than 2 mm |
 
 ## Known limits
 
 - The vertical range of the pelvis, peak knee flexion and peak hip flexion exceed typical values.
-  Vertical range also grows quickly with speed (about 11 cm at 1.9 m/s) and legs reach their
-  limit more often when walking fast or with strong asymmetry (a few percent of frames).
+  Vertical range also grows quickly with speed (about 11 cm at 1.9 m/s). As a consequence the
+  vertical trunk acceleration of the default walk is about +-5 m/s^2, larger than typical
+  measurements (roughly half that).
+- Legs miss their target by more than 2 mm in a few percent of frames for fast walking
+  (3 % at 1.6 m/s, 6 % at 1.9 m/s), short subjects at 1.3 m/s (4 % at 1.55 m), strong step-length
+  asymmetry (2 %) and a 3 cm leg-length difference (3 %, with a pelvis range of about 10 cm).
+  Targets are pulled back to the reachable point, so the output stays valid; the fraction is
+  reported as `ik_clamped_fraction` in every walk's metadata.
 - Arms, head dynamics and soft-tissue motion are absent; the head is rigid with the trunk.
 - No ground-reaction forces, no foot-strike impact transients. Real IMUs on the trunk see
   heel-strike shocks that this model does not produce.

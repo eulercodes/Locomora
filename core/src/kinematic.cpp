@@ -158,6 +158,10 @@ Quat leg_segment_orientation(Vec3 proximal, Vec3 distal) {
   return from_axes(x, y, z);
 }
 
+// A target that is out of reach is always pulled back to the nearest reachable point, but it is
+// only reported as "clamped" when it was missed by more than this (smaller errors are invisible).
+constexpr double kReachToleranceM = 0.002;
+
 struct LegSolution {
   Vec3 knee;
   Vec3 ankle;  // pulled in if the target was out of reach
@@ -173,12 +177,12 @@ LegSolution solve_leg(Vec3 hip, Vec3 ankle_target, double thigh, double shank) {
   const double d_min = std::abs(thigh - shank) + 1e-3;
   out.ankle = ankle_target;
   if (d > d_max) {
-    out.clamped = true;
+    out.clamped = d - d_max > kReachToleranceM;
     out.ankle = hip + to_ankle * (d_max / d);
     to_ankle = out.ankle - hip;
     d = d_max;
   } else if (d < d_min) {
-    out.clamped = true;
+    out.clamped = d_min - d > kReachToleranceM;
     out.ankle = hip + to_ankle * (d_min / d);
     to_ankle = out.ankle - hip;
     d = d_min;
@@ -219,7 +223,7 @@ void validate(const WalkRequest& r) {
 // Smooth random timing modulation: eps(t) = sum_k A_k sin(w_k t + theta_k) with
 // std(eps) = sigma. Its integral is analytic, so the phase is smooth.
 struct TimingModulation {
-  static constexpr int kTerms = 6;
+  static constexpr std::size_t kTerms = 6;
   std::array<double, kTerms> amp{};
   std::array<double, kTerms> omega{};
   std::array<double, kTerms> theta{};
@@ -242,15 +246,15 @@ struct TimingModulation {
   }
 };
 
-// Raised-cosine bump (period 0.5, unit height) centred at `centre`, zero farther than a quarter
-// cycle away. Two bumps half a cycle apart add up to a plain raised cosine.
-double bump(double phi, double centre) {
-  double d = phi - centre;
-  d -= std::floor(d + 0.5);  // wrap to [-0.5, 0.5)
-  if (std::abs(d) >= 0.25) {
-    return 0.0;
-  }
-  return 0.5 * (1.0 + std::cos(4.0 * kPi * d));
+// Pelvis-drop profile: 1 at the two double-support instants (heel strikes at phase 0.05 and
+// 0.55 + delta), 0 in mid-stance. The phase is warped smoothly so the second dip moves by
+// `delta` while the profile stays infinitely differentiable (a shifted bump pair would leave
+// jumps in the vertical acceleration).
+double drop_profile(double phi, double delta) {
+  const double h = 0.5 * (1.0 - std::cos(2.0 * kPi * (phi - 0.05)));
+  const double h_at_second = 0.5 * (1.0 - std::cos(2.0 * kPi * (0.55 + delta - 0.05)));
+  const double psi = phi - delta * h / h_at_second;
+  return 0.5 * (1.0 + std::cos(4.0 * kPi * (psi - 0.05)));
 }
 
 }  // namespace
@@ -287,7 +291,9 @@ GeneratedWalk KinematicBackend::generate(const WalkRequest& req, const Rng& rng)
   const double z_mid = body.ankle_height + kChordMidStance * chain_mean;
   const Xz ankle_at_ic = stance_ankle(foot, 0.0);
   const double dx_ic = std::max(lead_left, lead_right) + ankle_at_ic.x;
-  const double reach = kChordHeelStrike * chain_mean;
+  const double chain_min =
+      std::min(body.thigh_left + body.shank_left, body.thigh_right + body.shank_right);
+  const double reach = kChordHeelStrike * chain_min;
   const double z_ds = ankle_at_ic.z + std::sqrt(std::max(reach * reach - dx_ic * dx_ic, 0.0));
   const double z_drop = std::max(z_mid - z_ds, 0.0);
 
@@ -358,7 +364,7 @@ GeneratedWalk KinematicBackend::generate(const WalkRequest& req, const Rng& rng)
 
     // Pelvis height: highest in mid-stance, lowest in double support, plus the offset of a
     // longer left leg (the pelvis rides higher while standing on it).
-    const double drop = z_drop * (bump(ph, 0.05) + bump(ph, 0.55 + delta));
+    const double drop = z_drop * drop_profile(ph, delta);
     const double leg_offset = -0.5 * imp.leg_length_diff_m * std::cos(2.0 * kPi * (ph - 0.3));
     pelvis_z[i] = z_mid - drop + leg_offset;
     const Vec3 pelvis_pos{pelvis_x[i], -sway * kPelvisSwayM * s1, pelvis_z[i]};

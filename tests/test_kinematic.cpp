@@ -202,3 +202,33 @@ TEST_CASE("impairments keep the walk valid and change it") {
   CHECK(w.diagnostics.min_swing_clearance_m < ref.diagnostics.min_swing_clearance_m);
   CHECK(w.diagnostics.min_swing_clearance_m > -0.003);
 }
+
+TEST_CASE("step-time asymmetry keeps the pelvis motion smooth") {
+  WalkRequest r = base();
+  r.walk.stride_time_cv = 0.0;
+  r.impairment.step_time_asymmetry = 0.06;
+  const auto w = make(r);
+  const auto& t = w.trajectory;
+  const double dt = 1.0 / t.rate_hz;
+  auto az = [&](std::size_t i) {
+    return (t.pose(i + 1, Segment::Pelvis).position.z -
+            2.0 * t.pose(i, Segment::Pelvis).position.z +
+            t.pose(i - 1, Segment::Pelvis).position.z) /
+           (dt * dt);
+  };
+  double worst_jump = 0.0;
+  for (std::size_t i = 2; i + 2 < t.size(); ++i) {
+    worst_jump = std::max(worst_jump, std::abs(az(i + 1) - az(i)));
+  }
+  CHECK(worst_jump < 1.0);  // an uncancelled edge of the old profile gave about 5 m/s^2
+  CHECK(w.diagnostics.ik_clamped_fraction < 0.01);
+}
+
+TEST_CASE("a leg-length difference keeps the reach errors small") {
+  WalkRequest r = base();
+  r.impairment.leg_length_diff_m = 0.03;
+  const auto w = make(r);
+  // Known limitation: about 3 % of frames miss the target by more than 2 mm (see
+  // docs/ANTHROPOMETRY.md). The threshold guards against it getting worse.
+  CHECK(w.diagnostics.ik_clamped_fraction < 0.05);
+}
