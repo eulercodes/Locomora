@@ -101,7 +101,7 @@ jobs:
           ./build/ci/app/locomora-gui --screenshot screenshots/locomora-app.png
       - name: Upload screenshot
         if: runner.os == 'Linux' && matrix.qt == 'aqt'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: locomora-app-screenshot
           path: screenshots/locomora-app.png
