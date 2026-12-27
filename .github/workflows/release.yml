@@ -34,7 +34,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libgl1-mesa-dev libxkbcommon-dev libegl1 libfontconfig1 \
             libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xkb1 libxkbcommon-x11-0
-      - uses: seanmiddleditch/gha-setup-ninja@v5
+      - uses: seanmiddleditch/gha-setup-ninja@v6
       - name: Build and stage
         run: |
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
@@ -74,7 +74,7 @@ jobs:
         with:
           version: ${{ runner.os == 'macOS' && '6.10.*' || env.QT_VERSION }}
           cache: true
-      - uses: seanmiddleditch/gha-setup-ninja@v5
+      - uses: seanmiddleditch/gha-setup-ninja@v6
       - name: Build
         run: |
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DLOCOMORA_BUILD_TESTS=OFF
@@ -99,7 +99,7 @@ jobs:
           version: ${{ runner.os == 'macOS' && '6.10.*' || env.QT_VERSION }}
           arch: win64_msvc2022_64
           cache: true
-      - uses: seanmiddleditch/gha-setup-ninja@v5
+      - uses: seanmiddleditch/gha-setup-ninja@v6
       - uses: ilammy/msvc-dev-cmd@v1
       - name: Build
         run: |
