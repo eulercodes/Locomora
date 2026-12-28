@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 add_executable(locomora_tests
   test_main.cpp
   test_rng.cpp

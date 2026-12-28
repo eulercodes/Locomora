@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Turn the poseable-skeleton STL parts into Locomora segment meshes at real human size.
 
 Input : a directory with the STL parts (binary STL), as shipped with the model.

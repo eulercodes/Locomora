@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 #include "main_window.hpp"
 
 #include <QAction>
@@ -59,7 +59,7 @@ void MainWindow::show_about() {
   QMessageBox::about(this, tr("About Locomora"),
                      tr("<b>Locomora %1</b><br>"
                         "Synthetic gait and wearable-sensor simulation for research.<br><br>"
-                        "Licensed under the Apache License 2.0.<br>"
+                        "Licensed under the MIT License.<br>"
                         "Research software, not a medical device.")
                          .arg(version_string()));
 }

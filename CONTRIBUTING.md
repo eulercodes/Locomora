@@ -39,16 +39,17 @@ With Qt 6.4+ installed, use the `dev` preset instead. See [docs/BUILDING.md](doc
 6. **Data.** Never commit recordings of real people. Only fully synthetic data or data with an
    explicit license and ethics clearance, and then only small samples.
 7. **Dependencies.** Prefer none. New dependencies need an issue discussing license (it must be
-   compatible with Apache-2.0), cross-platform build support and maintenance state.
+   compatible with MIT), cross-platform build support and maintenance state.
 
 ## Commit and pull request style
 
 - Small, focused pull requests with a description of *why*.
 - Imperative commit subjects ("Add kinematic backend registry"), 72 characters or fewer.
 - Update [CHANGELOG.md](CHANGELOG.md) under `Unreleased` for user-visible changes.
-- Source files start with `// SPDX-License-Identifier: Apache-2.0`.
+- Source files start with `// SPDX-License-Identifier: MIT`.
 
 ## Licensing of contributions
 
-Contributions are accepted under the [Apache License 2.0](LICENSE), as described in its
-section 5. Do not submit code you do not have the right to license this way.
+By submitting a contribution you agree that it is licensed under the [MIT License](LICENSE),
+the same as the rest of the project. Do not submit code you do not have the right to license this
+way.

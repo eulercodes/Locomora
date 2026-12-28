@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 cmake_minimum_required(VERSION 3.21)
 
 # NOTE: keep the version on this exact line; pyproject.toml reads it with a regex.

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 find_package(pybind11 CONFIG REQUIRED)
 
 pybind11_add_module(_locomora src/module.cpp)

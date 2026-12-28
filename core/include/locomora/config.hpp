@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 #pragma once
 /// @file config.hpp
 /// Simulation configuration: a plain struct plus strict JSON (de)serialization.

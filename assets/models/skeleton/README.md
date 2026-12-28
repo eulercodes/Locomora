@@ -12,8 +12,8 @@ Derived from "Poseable Human Skeleton, display, 1/10th scale model" by Ugly Robo
 https://www.printables.com/model/740278-poseable-human-skeleton-display-110th-scale
 The model is licensed under the MIT License (per the repository owner; the Printables page itself
 does not state a license, so keep the evidence of the original license, for example a link to the
-Thingiverse original). The MIT License text is in [LICENSE-MODEL.md](LICENSE-MODEL.md). The Apache-2.0
-license of the rest of Locomora does not apply to these files.
+Thingiverse original). The MIT License text is in [LICENSE-MODEL.md](LICENSE-MODEL.md). Locomora itself is also MIT, but
+with a different copyright holder, so these files keep their own notice.
 
 ## How they were made
 

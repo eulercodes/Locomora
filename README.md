@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/eulercodes/Locomora/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/eulercodes/Locomora/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Platforms: Linux, Windows, macOS" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg">
   <img alt="C++20" src="https://img.shields.io/badge/C%2B%2B-20-00599C.svg">
   <img alt="Status: pre-alpha" src="https://img.shields.io/badge/status-pre--alpha-orange.svg">
@@ -70,6 +70,12 @@ component and extra harmonics. These are model outputs, not measurements; see
 [docs/ANTHROPOMETRY.md](docs/ANTHROPOMETRY.md) for what the model gets wrong.* A screenshot of the
 Qt application is produced by CI (artifact `locomora-app-screenshot`); at 0.2 the window is still
 a placeholder, the viewer comes in 0.3.
+
+## Sensor placement study
+
+`python -m locomora.placement` ranks candidate sensor positions on simulated subjects. With the
+current rigid-trunk model the sternum, upper-back and neck positions are statistically tied; see
+[docs/PLACEMENT_STUDY.md](docs/PLACEMENT_STUDY.md).
 
 ## Quick start
 
@@ -180,6 +186,6 @@ If you use Locomora in research, please cite it using [CITATION.cff](CITATION.cf
 
 ## License
 
-Apache License 2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Third-party components are listed
+MIT License, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Third-party components are listed
 in [NOTICE](NOTICE). The Qt application links Qt dynamically under the LGPLv3; see
 [docs/BUILDING.md](docs/BUILDING.md#qt-licensing).

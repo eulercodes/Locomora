@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 #pragma once
 /// @file imu.hpp
 /// Virtual inertial measurement unit (accelerometer + gyroscope) attached to a body segment.

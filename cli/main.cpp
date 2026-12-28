@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 //
 // locomora: headless command-line front end of the Locomora engine.
 // Commands: info, backends, rng, example-config and run (simulate a dataset from a JSON config).

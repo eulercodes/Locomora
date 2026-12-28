@@ -1,0 +1,1019 @@
+{
+  "aggregate": {
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "settings": {
+      "subjects": 40,
+      "seed": 1,
+      "duration_s": 40.0,
+      "window_s": 10.0,
+      "hop_s": 5.0,
+      "folds": 5,
+      "repeats": 4,
+      "positions": [
+        "sternum_low",
+        "sternum_mid",
+        "sternum_high",
+        "upper_back",
+        "neck_back",
+        "lower_back"
+      ],
+      "conditions": [
+        "healthy",
+        "step_time_asym",
+        "step_length_asym",
+        "leg_length_diff",
+        "drop_foot"
+      ],
+      "windows": 1200,
+      "fixed_sway": null
+    },
+    "ranking": [
+      {
+        "position": "lower_back",
+        "balanced_accuracy": 0.8402994791666667,
+        "sd_across_seeds": 0.018748191463704527,
+        "mean_rank": 2.0,
+        "best_rank": 1,
+        "worst_rank": 6,
+        "in_top3": 7
+      },
+      {
+        "position": "upper_back",
+        "balanced_accuracy": 0.83037109375,
+        "sd_across_seeds": 0.011400853103930247,
+        "mean_rank": 3.125,
+        "best_rank": 2,
+        "worst_rank": 5,
+        "in_top3": 4
+      },
+      {
+        "position": "sternum_high",
+        "balanced_accuracy": 0.8316406250000001,
+        "sd_across_seeds": 0.011718543318283196,
+        "mean_rank": 3.625,
+        "best_rank": 1,
+        "worst_rank": 6,
+        "in_top3": 4
+      },
+      {
+        "position": "sternum_low",
+        "balanced_accuracy": 0.8256673177083333,
+        "sd_across_seeds": 0.014651010438719416,
+        "mean_rank": 3.875,
+        "best_rank": 1,
+        "worst_rank": 6,
+        "in_top3": 3
+      },
+      {
+        "position": "neck_back",
+        "balanced_accuracy": 0.821337890625,
+        "sd_across_seeds": 0.013309566113958556,
+        "mean_rank": 4.125,
+        "best_rank": 2,
+        "worst_rank": 6,
+        "in_top3": 3
+      },
+      {
+        "position": "sternum_mid",
+        "balanced_accuracy": 0.8236816406249999,
+        "sd_across_seeds": 0.019112504841398214,
+        "mean_rank": 4.25,
+        "best_rank": 1,
+        "worst_rank": 6,
+        "in_top3": 3
+      }
+    ],
+    "label_shuffle_balanced_accuracy": 0.49944661458333334
+  },
+  "studies": [
+    {
+      "settings": {
+        "subjects": 40,
+        "seed": 1,
+        "duration_s": 40.0,
+        "window_s": 10.0,
+        "hop_s": 5.0,
+        "folds": 5,
+        "repeats": 4,
+        "positions": [
+          "sternum_low",
+          "sternum_mid",
+          "sternum_high",
+          "upper_back",
+          "neck_back",
+          "lower_back"
+        ],
+        "conditions": [
+          "healthy",
+          "step_time_asym",
+          "step_length_asym",
+          "leg_length_diff",
+          "drop_foot"
+        ],
+        "windows": 1200,
+        "fixed_sway": null
+      },
+      "ranking": [
+        {
+          "position": "lower_back",
+          "balanced_accuracy": 0.8627604166666668,
+          "se": 0.006300338673976045,
+          "five_class_balanced_accuracy": 0.7722916666666667,
+          "mean_auc": 0.8973904079861111,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.9026041666666667,
+            "leg_length_diff": 0.9541666666666666,
+            "drop_foot": 0.5942708333333334
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "upper_back",
+          "balanced_accuracy": 0.8420572916666667,
+          "se": 0.010571888656163335,
+          "five_class_balanced_accuracy": 0.7302083333333333,
+          "mean_auc": 0.8840060763888888,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8848958333333334,
+            "leg_length_diff": 0.9421875,
+            "drop_foot": 0.5411458333333333
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "sternum_mid",
+          "balanced_accuracy": 0.834375,
+          "se": 0.0060497667645704935,
+          "five_class_balanced_accuracy": 0.7129166666666666,
+          "mean_auc": 0.8597439236111111,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8901041666666666,
+            "leg_length_diff": 0.959375,
+            "drop_foot": 0.4880208333333333
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "sternum_high",
+          "balanced_accuracy": 0.8332031250000002,
+          "se": 0.009821386852162758,
+          "five_class_balanced_accuracy": 0.6979166666666666,
+          "mean_auc": 0.8526638454861112,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8927083333333334,
+            "leg_length_diff": 0.9416666666666667,
+            "drop_foot": 0.4984375
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "sternum_low",
+          "balanced_accuracy": 0.828515625,
+          "se": 0.006586114203325864,
+          "five_class_balanced_accuracy": 0.7300000000000001,
+          "mean_auc": 0.8606987847222222,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8807291666666666,
+            "leg_length_diff": 0.9552083333333334,
+            "drop_foot": 0.4781250000000001
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "neck_back",
+          "balanced_accuracy": 0.8130208333333334,
+          "se": 0.007998962692023999,
+          "five_class_balanced_accuracy": 0.690625,
+          "mean_auc": 0.8554850260416667,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8953125,
+            "leg_length_diff": 0.8963541666666666,
+            "drop_foot": 0.4604166666666667
+          },
+          "statistically_tied_with_best": false
+        }
+      ],
+      "label_shuffle_balanced_accuracy": 0.4963541666666667
+    },
+    {
+      "settings": {
+        "subjects": 40,
+        "seed": 2,
+        "duration_s": 40.0,
+        "window_s": 10.0,
+        "hop_s": 5.0,
+        "folds": 5,
+        "repeats": 4,
+        "positions": [
+          "sternum_low",
+          "sternum_mid",
+          "sternum_high",
+          "upper_back",
+          "neck_back",
+          "lower_back"
+        ],
+        "conditions": [
+          "healthy",
+          "step_time_asym",
+          "step_length_asym",
+          "leg_length_diff",
+          "drop_foot"
+        ],
+        "windows": 1200,
+        "fixed_sway": null
+      },
+      "ranking": [
+        {
+          "position": "lower_back",
+          "balanced_accuracy": 0.8514322916666666,
+          "se": 0.007600549168821406,
+          "five_class_balanced_accuracy": 0.73875,
+          "mean_auc": 0.8861870659722222,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.9145833333333332,
+            "leg_length_diff": 0.946875,
+            "drop_foot": 0.5442708333333334
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "upper_back",
+          "balanced_accuracy": 0.83671875,
+          "se": 0.006398712760459137,
+          "five_class_balanced_accuracy": 0.6864583333333333,
+          "mean_auc": 0.8804904513888888,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8947916666666667,
+            "leg_length_diff": 0.9260416666666667,
+            "drop_foot": 0.5260416666666667
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "sternum_high",
+          "balanced_accuracy": 0.8347656249999998,
+          "se": 0.005975786813506546,
+          "five_class_balanced_accuracy": 0.6972916666666668,
+          "mean_auc": 0.8661675347222222,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.9119791666666666,
+            "leg_length_diff": 0.9338541666666667,
+            "drop_foot": 0.4932291666666667
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "sternum_low",
+          "balanced_accuracy": 0.830859375,
+          "se": 0.00855915543205458,
+          "five_class_balanced_accuracy": 0.69,
+          "mean_auc": 0.8794379340277778,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8812500000000002,
+            "leg_length_diff": 0.9119791666666668,
+            "drop_foot": 0.5302083333333332
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "neck_back",
+          "balanced_accuracy": 0.8072916666666666,
+          "se": 0.007955112815121844,
+          "five_class_balanced_accuracy": 0.6604166666666667,
+          "mean_auc": 0.8391981336805555,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8921875,
+            "leg_length_diff": 0.896875,
+            "drop_foot": 0.44010416666666663
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "sternum_mid",
+          "balanced_accuracy": 0.7958333333333332,
+          "se": 0.006922021547925255,
+          "five_class_balanced_accuracy": 0.6516666666666666,
+          "mean_auc": 0.8141221788194445,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8927083333333335,
+            "leg_length_diff": 0.9276041666666668,
+            "drop_foot": 0.3630208333333333
+          },
+          "statistically_tied_with_best": false
+        }
+      ],
+      "label_shuffle_balanced_accuracy": 0.5028645833333333
+    },
+    {
+      "settings": {
+        "subjects": 40,
+        "seed": 3,
+        "duration_s": 40.0,
+        "window_s": 10.0,
+        "hop_s": 5.0,
+        "folds": 5,
+        "repeats": 4,
+        "positions": [
+          "sternum_low",
+          "sternum_mid",
+          "sternum_high",
+          "upper_back",
+          "neck_back",
+          "lower_back"
+        ],
+        "conditions": [
+          "healthy",
+          "step_time_asym",
+          "step_length_asym",
+          "leg_length_diff",
+          "drop_foot"
+        ],
+        "windows": 1200,
+        "fixed_sway": null
+      },
+      "ranking": [
+        {
+          "position": "lower_back",
+          "balanced_accuracy": 0.84609375,
+          "se": 0.0056073192112815855,
+          "five_class_balanced_accuracy": 0.73,
+          "mean_auc": 0.8695855034722222,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.9385416666666668,
+            "leg_length_diff": 0.9447916666666666,
+            "drop_foot": 0.5010416666666666
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "upper_back",
+          "balanced_accuracy": 0.8365885416666666,
+          "se": 0.0033310785531158733,
+          "five_class_balanced_accuracy": 0.6893749999999998,
+          "mean_auc": 0.8509223090277778,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.9197916666666668,
+            "leg_length_diff": 0.95,
+            "drop_foot": 0.4765624999999999
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "sternum_high",
+          "balanced_accuracy": 0.8309895833333334,
+          "se": 0.007573321618555817,
+          "five_class_balanced_accuracy": 0.6941666666666666,
+          "mean_auc": 0.8431098090277779,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.9203125000000002,
+            "leg_length_diff": 0.9395833333333332,
+            "drop_foot": 0.4640625
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "neck_back",
+          "balanced_accuracy": 0.8243489583333334,
+          "se": 0.006005577306036684,
+          "five_class_balanced_accuracy": 0.7031250000000001,
+          "mean_auc": 0.8380533854166666,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.9088541666666666,
+            "leg_length_diff": 0.9479166666666666,
+            "drop_foot": 0.440625
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "sternum_low",
+          "balanced_accuracy": 0.8233072916666666,
+          "se": 0.004403538881992033,
+          "five_class_balanced_accuracy": 0.699375,
+          "mean_auc": 0.8510525173611111,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.9010416666666666,
+            "leg_length_diff": 0.9421875000000002,
+            "drop_foot": 0.45
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "sternum_mid",
+          "balanced_accuracy": 0.81796875,
+          "se": 0.004700047169299509,
+          "five_class_balanced_accuracy": 0.6929166666666666,
+          "mean_auc": 0.8335720486111111,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.9098958333333333,
+            "leg_length_diff": 0.9458333333333334,
+            "drop_foot": 0.4161458333333334
+          },
+          "statistically_tied_with_best": false
+        }
+      ],
+      "label_shuffle_balanced_accuracy": 0.49531250000000004
+    },
+    {
+      "settings": {
+        "subjects": 40,
+        "seed": 4,
+        "duration_s": 40.0,
+        "window_s": 10.0,
+        "hop_s": 5.0,
+        "folds": 5,
+        "repeats": 4,
+        "positions": [
+          "sternum_low",
+          "sternum_mid",
+          "sternum_high",
+          "upper_back",
+          "neck_back",
+          "lower_back"
+        ],
+        "conditions": [
+          "healthy",
+          "step_time_asym",
+          "step_length_asym",
+          "leg_length_diff",
+          "drop_foot"
+        ],
+        "windows": 1200,
+        "fixed_sway": null
+      },
+      "ranking": [
+        {
+          "position": "sternum_high",
+          "balanced_accuracy": 0.839453125,
+          "se": 0.009578153023388972,
+          "five_class_balanced_accuracy": 0.7281250000000001,
+          "mean_auc": 0.8674967447916668,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8661458333333334,
+            "leg_length_diff": 0.9333333333333333,
+            "drop_foot": 0.5583333333333333
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "sternum_low",
+          "balanced_accuracy": 0.8247395833333334,
+          "se": 0.006019305545098081,
+          "five_class_balanced_accuracy": 0.689375,
+          "mean_auc": 0.8473687065972222,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8822916666666666,
+            "leg_length_diff": 0.9473958333333334,
+            "drop_foot": 0.4692708333333333
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "neck_back",
+          "balanced_accuracy": 0.816015625,
+          "se": 0.00706713703588986,
+          "five_class_balanced_accuracy": 0.6954166666666667,
+          "mean_auc": 0.8432562934027777,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8625,
+            "leg_length_diff": 0.9489583333333332,
+            "drop_foot": 0.4526041666666666
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "upper_back",
+          "balanced_accuracy": 0.8153645833333334,
+          "se": 0.006617539745443863,
+          "five_class_balanced_accuracy": 0.6897916666666667,
+          "mean_auc": 0.8477159288194445,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8802083333333333,
+            "leg_length_diff": 0.9229166666666666,
+            "drop_foot": 0.4583333333333333
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "sternum_mid",
+          "balanced_accuracy": 0.8032552083333332,
+          "se": 0.006301400821205126,
+          "five_class_balanced_accuracy": 0.6631250000000001,
+          "mean_auc": 0.8245442708333333,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8739583333333332,
+            "leg_length_diff": 0.934375,
+            "drop_foot": 0.4046875
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "lower_back",
+          "balanced_accuracy": 0.8006510416666666,
+          "se": 0.0041840841754164125,
+          "five_class_balanced_accuracy": 0.6764583333333334,
+          "mean_auc": 0.8207899305555555,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8729166666666666,
+            "leg_length_diff": 0.928125,
+            "drop_foot": 0.4015625
+          },
+          "statistically_tied_with_best": false
+        }
+      ],
+      "label_shuffle_balanced_accuracy": 0.5044270833333333
+    },
+    {
+      "settings": {
+        "subjects": 40,
+        "seed": 5,
+        "duration_s": 40.0,
+        "window_s": 10.0,
+        "hop_s": 5.0,
+        "folds": 5,
+        "repeats": 4,
+        "positions": [
+          "sternum_low",
+          "sternum_mid",
+          "sternum_high",
+          "upper_back",
+          "neck_back",
+          "lower_back"
+        ],
+        "conditions": [
+          "healthy",
+          "step_time_asym",
+          "step_length_asym",
+          "leg_length_diff",
+          "drop_foot"
+        ],
+        "windows": 1200,
+        "fixed_sway": null
+      },
+      "ranking": [
+        {
+          "position": "lower_back",
+          "balanced_accuracy": 0.8337239583333332,
+          "se": 0.007359090201650907,
+          "five_class_balanced_accuracy": 0.719375,
+          "mean_auc": 0.8638129340277778,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8630208333333333,
+            "leg_length_diff": 0.9510416666666668,
+            "drop_foot": 0.5208333333333334
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "neck_back",
+          "balanced_accuracy": 0.8276041666666666,
+          "se": 0.006111985853297313,
+          "five_class_balanced_accuracy": 0.6991666666666666,
+          "mean_auc": 0.8593641493055555,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8833333333333334,
+            "leg_length_diff": 0.9291666666666668,
+            "drop_foot": 0.4979166666666668
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "sternum_mid",
+          "balanced_accuracy": 0.8178385416666668,
+          "se": 0.006867860273770879,
+          "five_class_balanced_accuracy": 0.6849999999999998,
+          "mean_auc": 0.8486056857638891,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8614583333333334,
+            "leg_length_diff": 0.9463541666666666,
+            "drop_foot": 0.46354166666666663
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "upper_back",
+          "balanced_accuracy": 0.8157552083333333,
+          "se": 0.005754885826877115,
+          "five_class_balanced_accuracy": 0.6864583333333333,
+          "mean_auc": 0.8313585069444445,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8765624999999998,
+            "leg_length_diff": 0.953125,
+            "drop_foot": 0.4333333333333333
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "sternum_low",
+          "balanced_accuracy": 0.812890625,
+          "se": 0.006415912228340208,
+          "five_class_balanced_accuracy": 0.6885416666666666,
+          "mean_auc": 0.8363498263888888,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8854166666666666,
+            "leg_length_diff": 0.9458333333333334,
+            "drop_foot": 0.4203125
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "sternum_high",
+          "balanced_accuracy": 0.8061197916666668,
+          "se": 0.006973587367136584,
+          "five_class_balanced_accuracy": 0.6916666666666667,
+          "mean_auc": 0.8278700086805556,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8890624999999999,
+            "leg_length_diff": 0.9046875,
+            "drop_foot": 0.4307291666666666
+          },
+          "statistically_tied_with_best": false
+        }
+      ],
+      "label_shuffle_balanced_accuracy": 0.48789062499999997
+    },
+    {
+      "settings": {
+        "subjects": 40,
+        "seed": 6,
+        "duration_s": 40.0,
+        "window_s": 10.0,
+        "hop_s": 5.0,
+        "folds": 5,
+        "repeats": 4,
+        "positions": [
+          "sternum_low",
+          "sternum_mid",
+          "sternum_high",
+          "upper_back",
+          "neck_back",
+          "lower_back"
+        ],
+        "conditions": [
+          "healthy",
+          "step_time_asym",
+          "step_length_asym",
+          "leg_length_diff",
+          "drop_foot"
+        ],
+        "windows": 1200,
+        "fixed_sway": null
+      },
+      "ranking": [
+        {
+          "position": "sternum_mid",
+          "balanced_accuracy": 0.851953125,
+          "se": 0.005783962808870484,
+          "five_class_balanced_accuracy": 0.7183333333333332,
+          "mean_auc": 0.8876356336805554,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8796874999999998,
+            "leg_length_diff": 0.9609374999999998,
+            "drop_foot": 0.5671875
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "sternum_high",
+          "balanced_accuracy": 0.8467447916666668,
+          "se": 0.005869721615345005,
+          "five_class_balanced_accuracy": 0.718125,
+          "mean_auc": 0.892626953125,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8854166666666666,
+            "leg_length_diff": 0.9380208333333332,
+            "drop_foot": 0.5635416666666667
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "lower_back",
+          "balanced_accuracy": 0.8321614583333334,
+          "se": 0.008109475704734768,
+          "five_class_balanced_accuracy": 0.7118749999999999,
+          "mean_auc": 0.8675130208333333,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8989583333333334,
+            "leg_length_diff": 0.9364583333333332,
+            "drop_foot": 0.4932291666666668
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "upper_back",
+          "balanced_accuracy": 0.8194010416666666,
+          "se": 0.004988776208159546,
+          "five_class_balanced_accuracy": 0.700625,
+          "mean_auc": 0.8605414496527778,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8546875,
+            "leg_length_diff": 0.9411458333333332,
+            "drop_foot": 0.4817708333333333
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "neck_back",
+          "balanced_accuracy": 0.80625,
+          "se": 0.005637473985624807,
+          "five_class_balanced_accuracy": 0.6925,
+          "mean_auc": 0.8385091145833334,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8828124999999998,
+            "leg_length_diff": 0.89375,
+            "drop_foot": 0.4484375000000001
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "sternum_low",
+          "balanced_accuracy": 0.8009114583333332,
+          "se": 0.00616395853049198,
+          "five_class_balanced_accuracy": 0.6691666666666667,
+          "mean_auc": 0.8363606770833333,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8546875,
+            "leg_length_diff": 0.9010416666666666,
+            "drop_foot": 0.4479166666666667
+          },
+          "statistically_tied_with_best": false
+        }
+      ],
+      "label_shuffle_balanced_accuracy": 0.5088541666666666
+    },
+    {
+      "settings": {
+        "subjects": 40,
+        "seed": 7,
+        "duration_s": 40.0,
+        "window_s": 10.0,
+        "hop_s": 5.0,
+        "folds": 5,
+        "repeats": 4,
+        "positions": [
+          "sternum_low",
+          "sternum_mid",
+          "sternum_high",
+          "upper_back",
+          "neck_back",
+          "lower_back"
+        ],
+        "conditions": [
+          "healthy",
+          "step_time_asym",
+          "step_length_asym",
+          "leg_length_diff",
+          "drop_foot"
+        ],
+        "windows": 1200,
+        "fixed_sway": null
+      },
+      "ranking": [
+        {
+          "position": "sternum_low",
+          "balanced_accuracy": 0.8506510416666666,
+          "se": 0.008062685845329631,
+          "five_class_balanced_accuracy": 0.7454166666666666,
+          "mean_auc": 0.8839518229166665,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.9291666666666668,
+            "leg_length_diff": 0.9421874999999998,
+            "drop_foot": 0.53125
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "lower_back",
+          "balanced_accuracy": 0.8493489583333332,
+          "se": 0.005749921909231675,
+          "five_class_balanced_accuracy": 0.7387499999999999,
+          "mean_auc": 0.8752115885416666,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.9442708333333334,
+            "leg_length_diff": 0.9510416666666666,
+            "drop_foot": 0.5020833333333332
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "neck_back",
+          "balanced_accuracy": 0.8454427083333333,
+          "se": 0.0049959257603330596,
+          "five_class_balanced_accuracy": 0.7383333333333334,
+          "mean_auc": 0.8679090711805555,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.9302083333333334,
+            "leg_length_diff": 0.9645833333333333,
+            "drop_foot": 0.4869791666666667
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "sternum_mid",
+          "balanced_accuracy": 0.8432291666666666,
+          "se": 0.005901030658194157,
+          "five_class_balanced_accuracy": 0.721875,
+          "mean_auc": 0.8600151909722222,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.9291666666666668,
+            "leg_length_diff": 0.9635416666666666,
+            "drop_foot": 0.4802083333333333
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "upper_back",
+          "balanced_accuracy": 0.8376302083333333,
+          "se": 0.003918907672091722,
+          "five_class_balanced_accuracy": 0.71875,
+          "mean_auc": 0.8526041666666666,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.9317708333333334,
+            "leg_length_diff": 0.9614583333333335,
+            "drop_foot": 0.4572916666666667
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "sternum_high",
+          "balanced_accuracy": 0.8290364583333334,
+          "se": 0.006457501516006135,
+          "five_class_balanced_accuracy": 0.7120833333333334,
+          "mean_auc": 0.8489203559027778,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.9281250000000002,
+            "leg_length_diff": 0.9567708333333336,
+            "drop_foot": 0.43125
+          },
+          "statistically_tied_with_best": false
+        }
+      ],
+      "label_shuffle_balanced_accuracy": 0.4951822916666667
+    },
+    {
+      "settings": {
+        "subjects": 40,
+        "seed": 8,
+        "duration_s": 40.0,
+        "window_s": 10.0,
+        "hop_s": 5.0,
+        "folds": 5,
+        "repeats": 4,
+        "positions": [
+          "sternum_low",
+          "sternum_mid",
+          "sternum_high",
+          "upper_back",
+          "neck_back",
+          "lower_back"
+        ],
+        "conditions": [
+          "healthy",
+          "step_time_asym",
+          "step_length_asym",
+          "leg_length_diff",
+          "drop_foot"
+        ],
+        "windows": 1200,
+        "fixed_sway": null
+      },
+      "ranking": [
+        {
+          "position": "lower_back",
+          "balanced_accuracy": 0.8462239583333332,
+          "se": 0.005882477603164856,
+          "five_class_balanced_accuracy": 0.7466666666666667,
+          "mean_auc": 0.8859863281250001,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8692708333333332,
+            "leg_length_diff": 0.9406250000000002,
+            "drop_foot": 0.575
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "upper_back",
+          "balanced_accuracy": 0.839453125,
+          "se": 0.00744588203330734,
+          "five_class_balanced_accuracy": 0.7239583333333334,
+          "mean_auc": 0.8671006944444444,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8828125,
+            "leg_length_diff": 0.9374999999999998,
+            "drop_foot": 0.5374999999999999
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "sternum_low",
+          "balanced_accuracy": 0.8334635416666666,
+          "se": 0.008980401326943258,
+          "five_class_balanced_accuracy": 0.731875,
+          "mean_auc": 0.8843207465277778,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8578125000000002,
+            "leg_length_diff": 0.9088541666666666,
+            "drop_foot": 0.5671875
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "sternum_high",
+          "balanced_accuracy": 0.8328125,
+          "se": 0.008087714578396556,
+          "five_class_balanced_accuracy": 0.700625,
+          "mean_auc": 0.8599663628472223,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8822916666666668,
+            "leg_length_diff": 0.925,
+            "drop_foot": 0.5239583333333334
+          },
+          "statistically_tied_with_best": true
+        },
+        {
+          "position": "neck_back",
+          "balanced_accuracy": 0.8307291666666666,
+          "se": 0.007964081378077288,
+          "five_class_balanced_accuracy": 0.70625,
+          "mean_auc": 0.8654134114583333,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8802083333333334,
+            "leg_length_diff": 0.9036458333333333,
+            "drop_foot": 0.5390624999999999
+          },
+          "statistically_tied_with_best": false
+        },
+        {
+          "position": "sternum_mid",
+          "balanced_accuracy": 0.825,
+          "se": 0.004899710344329894,
+          "five_class_balanced_accuracy": 0.6945833333333333,
+          "mean_auc": 0.8607313368055556,
+          "task_balanced_accuracy": {
+            "step_time_asym": 1.0,
+            "step_length_asym": 0.8760416666666668,
+            "leg_length_diff": 0.9260416666666667,
+            "drop_foot": 0.4979166666666668
+          },
+          "statistically_tied_with_best": false
+        }
+      ],
+      "label_shuffle_balanced_accuracy": 0.5046875
+    }
+  ]
+}

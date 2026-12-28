@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 #pragma once
 /// @file simulation.hpp
 /// Runs one walk of a configuration: motion backend -> sensor placement jitter -> virtual IMUs.

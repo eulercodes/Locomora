@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Generates the Locomora banner and social preview as SVG (embedding the logo).
 
 Run make_logo.py first (it creates logo-light.png).

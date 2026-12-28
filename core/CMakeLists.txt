@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 include(GNUInstallDirs)
 
 configure_file(include/locomora/version.hpp.in

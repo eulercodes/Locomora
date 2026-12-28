@@ -29,6 +29,10 @@ giving known centripetal acceleration).
 
 ## 0.3 Viewer and sensor placement
 
+*Status:* the batch placement study and its report are done
+([PLACEMENT_STUDY.md](PLACEMENT_STUDY.md)); the Qt 3D viewer, interactive placement and signal
+plots are not started.
+
 - Qt 3D skeleton viewer with playback.
 - Place virtual sensors interactively; plot accelerometer and gyroscope signals.
 - Batch placement study: sweep sensor positions over simulated bodies and impairments and rank

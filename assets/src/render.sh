@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Rebuilds the logo variants and renders banner and social preview.
 # Requires Python with Pillow and numpy, and rsvg-convert (librsvg).
 set -euo pipefail

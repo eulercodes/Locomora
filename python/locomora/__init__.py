@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Locomora: synthetic gait and wearable-sensor simulation.
 
 Simulate walks from a JSON configuration and get virtual IMU signals back as numpy arrays::

@@ -6,6 +6,9 @@ follows [Semantic Versioning](https://semver.org/) (pre-1.0: minor versions may 
 
 ## [Unreleased]
 
+### Changed
+- License changed from Apache-2.0 to MIT (all source headers, LICENSE, NOTICE, packaging metadata).
+
 ### Fixed
 - Windows (MSVC): the CSV writer used `fopen`, which `/W4 /WX` rejects (C4996); it now uses a
   standard stream.
@@ -16,6 +19,9 @@ follows [Semantic Versioning](https://semver.org/) (pre-1.0: minor versions may 
   counts only reach errors above 2 mm.
 
 ### Added
+- Sensor placement study: `python -m locomora.placement` ranks six trunk and pelvis positions
+  by grouped cross-validated classification of simulated impairments; reproducible from a seed;
+  `docs/PLACEMENT_STUDY.md` with an 8-seed result (the trunk positions are statistically tied).
 - Real-size skeleton meshes (`assets/models/skeleton`, MIT, see NOTICE) and the script that
   fits them to a subject height (`tools/prepare_skeleton_mesh.py`).
 - `locomora-gui --screenshot FILE` renders the main window to a PNG; CI uploads one from the

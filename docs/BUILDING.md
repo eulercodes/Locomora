@@ -80,7 +80,7 @@ cmake -S . -B build -G Ninja -DLOCOMORA_BUILD_APP=OFF
 The application links Qt dynamically. Qt is available under the LGPLv3 (and commercial terms).
 If you redistribute binaries, you must comply with the LGPLv3: ship the license text, make the
 Qt source or an offer for it available, and allow users to replace the Qt libraries (dynamic
-linking does this). Locomora's own license (Apache-2.0) is compatible with this arrangement.
+linking does this). Locomora's own license (MIT) is compatible with this arrangement.
 This is a summary, not legal advice; check Qt's licensing pages for your case.
 
 ## Troubleshooting

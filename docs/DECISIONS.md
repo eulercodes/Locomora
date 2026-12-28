@@ -7,11 +7,12 @@ Each entry: what was decided, why, and what would make us revisit it.
 
 From *locomotion*. Decided 2026-12-19 by Ehsan Asgharzadeh.
 
-## D2. License: Apache-2.0 (provisional)
+## D2. License: MIT
 
-Chosen as a default by the assistant while setting up the repository; the authors had not yet
-picked a license. Confirm or change it before the first public release.
-Permissive, with an explicit patent grant, and compatible with dynamic linking of Qt (LGPLv3).
+Initially Apache-2.0 as a provisional default; changed to MIT on 2026-12-28 by Ehsan Asgharzadeh.
+MIT is short, widely understood and matches the vendored doctest and nlohmann/json and the
+skeleton meshes. It has no explicit patent grant, which Apache-2.0 had; that trade-off was
+accepted. Compatible with dynamic linking of Qt (LGPLv3).
 *Revisit if* a required dependency has a copyleft license that conflicts.
 
 ## D3. Kinematic backend first, physics later

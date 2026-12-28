@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Builds the logo variants from assets/src/logo-original.png (needs Pillow, numpy).
 
 Outputs (in assets/):

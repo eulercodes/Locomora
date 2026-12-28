@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """Render docs/images/example-signals.png from real simulate_walk() output.
 
 Needs: pip install . matplotlib. Run from the repository root:

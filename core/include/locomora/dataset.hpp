@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 #pragma once
 /// @file dataset.hpp
 /// Writes simulated walks to a directory (format version 1, see docs/DATA_FORMAT.md):

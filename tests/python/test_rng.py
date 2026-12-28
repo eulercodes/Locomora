@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 """The Python Rng must match the C++ core bit for bit."""
 
 import locomora
