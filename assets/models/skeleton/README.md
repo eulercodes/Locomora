@@ -29,3 +29,13 @@ Joint centres are estimates read off the meshes, not anatomical measurements. Th
 (no spine bending, no arm swing). The arms are separate groups because the model holds them
 forward and Locomora has no arm segments yet. The head here includes the neck (0.182 H) so the
 assembled skeleton is exactly H tall.
+
+## Low-poly set for the viewer
+
+`lowpoly/<segment>.stl` (9 files, about 10,700 triangles in total) are decimated copies of the
+meshes above, made by `tools/make_lowpoly_skeleton.py` (needs `pip install fast-simplification`).
+They are named after `locomora::segment_name()`, so the viewer can attach each to its segment.
+The arms have no segment in the kinematic model, so they are merged into the trunk mesh and do not
+swing; they keep the pose of the source model (forearms forward). They are embedded in the
+`locomora-gui` executable and are derived from the same MIT-licensed model
+(see LICENSE-MODEL.md).

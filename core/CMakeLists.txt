@@ -13,6 +13,7 @@ add_library(locomora_core STATIC
   src/config.cpp
   src/simulation.cpp
   src/scene.cpp
+  src/mesh.cpp
   src/dataset.cpp
   src/backend.cpp)
 add_library(Locomora::core ALIAS locomora_core)

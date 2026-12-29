@@ -67,10 +67,21 @@ simulated and real signals** as a first-class feature ([docs/VALIDATION.md](docs
 *Synthetic sternum-IMU signals from `locomora.simulate_walk()` (regenerate with
 `tools/make_example_figure.py`). The step-time asymmetry in the right-hand walk adds a stride-rate
 component and extra harmonics. These are model outputs, not measurements; see
-[docs/ANTHROPOMETRY.md](docs/ANTHROPOMETRY.md) for what the model gets wrong.* A screenshot of the
-Qt application is produced by CI (artifact `locomora-app-screenshot`); the window now replays a simulated walk as a stick figure with sensor dots and an accelerometer
-plot. That viewer was written without being able to compile Qt, so treat it as unverified until CI
-is green.
+[docs/ANTHROPOMETRY.md](docs/ANTHROPOMETRY.md) for what the model gets wrong.*
+
+## Desktop application
+
+The Qt window replays a simulated walk on the skeleton model (or a stick figure) with the virtual
+sensors and an accelerometer plot. Rendering is in software (QPainter), so very old machines may
+play it below real time; untick "Skeleton" for the lighter stick figure. It was written without being able to compile Qt, so treat it as unverified
+until CI is green.
+
+<!-- DEMO -->
+[![Locomora desktop application replaying a simulated walk](docs/images/locomora-demo.gif)](docs/media/locomora-demo.mp4)
+
+*Click the animation for the full video.*
+<!-- /DEMO -->
+
 
 ## Sensor placement study
 

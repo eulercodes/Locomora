@@ -12,7 +12,25 @@ qt_add_executable(locomora-gui WIN32 MACOSX_BUNDLE
   signal_plot.cpp
   signal_plot.hpp
   viewer_widget.cpp
-  viewer_widget.hpp)
+  viewer_widget.hpp
+  skeleton_meshes.cpp
+  skeleton_meshes.hpp)
+
+# Low-poly skeleton meshes (made by tools/make_lowpoly_skeleton.py), embedded in the executable.
+set(LOCOMORA_MESH_DIR "${PROJECT_SOURCE_DIR}/assets/models/skeleton/lowpoly")
+qt_add_resources(locomora-gui skeleton_meshes
+  PREFIX "/skeleton"
+  BASE "${LOCOMORA_MESH_DIR}"
+  FILES
+    "${LOCOMORA_MESH_DIR}/pelvis.stl"
+    "${LOCOMORA_MESH_DIR}/trunk.stl"
+    "${LOCOMORA_MESH_DIR}/head.stl"
+    "${LOCOMORA_MESH_DIR}/thigh_left.stl"
+    "${LOCOMORA_MESH_DIR}/shank_left.stl"
+    "${LOCOMORA_MESH_DIR}/foot_left.stl"
+    "${LOCOMORA_MESH_DIR}/thigh_right.stl"
+    "${LOCOMORA_MESH_DIR}/shank_right.stl"
+    "${LOCOMORA_MESH_DIR}/foot_right.stl")
 
 target_link_libraries(locomora-gui PRIVATE Locomora::core Qt6::Widgets)
 locomora_set_warnings(locomora-gui LENIENT)

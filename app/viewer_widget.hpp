@@ -2,9 +2,11 @@
 #pragma once
 
 #include <QPointF>
+class QPainter;
 #include <QWidget>
 #include <memory>
 
+#include "locomora/mesh.hpp"
 #include "locomora/scene.hpp"
 #include "playback.hpp"
 
@@ -21,6 +23,9 @@ class ViewerWidget : public QWidget {
 
   void set_playback(std::shared_ptr<const Playback> playback);
   void set_time(double t_s);
+  /// Skeleton meshes to draw instead of the stick figure (null: stick figure only).
+  void set_meshes(std::shared_ptr<const SkeletonMeshes> meshes);
+  void set_mesh_visible(bool visible);
 
   [[nodiscard]] QSize sizeHint() const override { return {720, 420}; }
 
@@ -31,7 +36,14 @@ class ViewerWidget : public QWidget {
   void wheelEvent(QWheelEvent* event) override;
 
  private:
+  void draw_stick_figure(QPainter& painter, const Camera& cam, const Frame& frame, double w,
+                         double h) const;
+  void draw_meshes(QPainter& painter, const Camera& cam, const Frame& frame, double w,
+                   double h) const;
+
   std::shared_ptr<const Playback> playback_;
+  std::shared_ptr<const SkeletonMeshes> meshes_;
+  bool mesh_visible_ = true;
   double time_s_ = 0.0;
   Camera camera_;
   QPointF last_mouse_;

@@ -7,6 +7,9 @@ follows [Semantic Versioning](https://semver.org/) (pre-1.0: minor versions may 
 ## [Unreleased]
 
 ### Added
+- Viewer: draws the real skeleton meshes (low-poly set, embedded in the executable) instead of
+  the stick figure; a "Skeleton" checkbox switches back. Core `mesh.hpp` (STL parsing, projection,
+  shading) is unit tested; `tools/make_lowpoly_skeleton.py` makes the meshes.
 - Qt viewer (untested until CI): replay of a generated walk as a 3D stick figure (QPainter, no
   OpenGL), orbit/zoom, virtual sensors, accelerometer plot with cursor, File > Open configuration,
   new random seed. `locomora-gui --screenshot FILE --screenshot-time SECONDS`.

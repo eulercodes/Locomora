@@ -10,10 +10,12 @@ add_executable(locomora_tests
   test_config.cpp
   test_simulation.cpp
   test_scene.cpp
+  test_mesh.cpp
   test_backend.cpp
   test_version.cpp)
 target_include_directories(locomora_tests SYSTEM PRIVATE ${PROJECT_SOURCE_DIR}/third_party/doctest)
 target_link_libraries(locomora_tests PRIVATE Locomora::core)
+target_compile_definitions(locomora_tests PRIVATE LOCOMORA_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 locomora_set_warnings(locomora_tests)
 
 add_test(NAME locomora_unit_tests COMMAND locomora_tests)

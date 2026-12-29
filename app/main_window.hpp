@@ -9,6 +9,7 @@
 #include "locomora/config.hpp"
 #include "playback.hpp"
 
+class QCheckBox;
 class QComboBox;
 class QLabel;
 class QPushButton;
@@ -57,6 +58,7 @@ class MainWindow : public QMainWindow {
   QLabel* time_label_ = nullptr;
   QComboBox* sensor_box_ = nullptr;
   QComboBox* speed_box_ = nullptr;
+  QCheckBox* mesh_box_ = nullptr;
 
   QTimer timer_;
   QElapsedTimer clock_;

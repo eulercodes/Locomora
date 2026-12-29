@@ -4,6 +4,7 @@
 #include <QAction>
 #include <QApplication>
 #include <QByteArray>
+#include <QCheckBox>
 #include <QComboBox>
 #include <QFile>
 #include <QFileDialog>
@@ -31,6 +32,7 @@
 
 #include "locomora/version.hpp"
 #include "signal_plot.hpp"
+#include "skeleton_meshes.hpp"
 #include "viewer_widget.hpp"
 
 namespace locomora::gui {
@@ -116,10 +118,23 @@ void MainWindow::build_central_widget() {
   connect(sensor_box_, qOverload<int>(&QComboBox::currentIndexChanged), this,
           &MainWindow::sensor_changed);
 
+  mesh_box_ = new QCheckBox(tr("Skeleton"), this);
+  QString mesh_error;
+  const auto meshes = load_skeleton_meshes(&mesh_error);
+  if (meshes) {
+    viewer_->set_meshes(meshes);
+    mesh_box_->setChecked(true);
+    connect(mesh_box_, &QCheckBox::toggled, viewer_, &ViewerWidget::set_mesh_visible);
+  } else {
+    mesh_box_->setEnabled(false);
+    mesh_box_->setToolTip(mesh_error);
+  }
+
   auto* controls = new QHBoxLayout;
   controls->addWidget(play_button_);
   controls->addWidget(slider_, 1);
   controls->addWidget(time_label_);
+  controls->addWidget(mesh_box_);
   controls->addWidget(new QLabel(tr("Speed"), this));
   controls->addWidget(speed_box_);
   controls->addWidget(new QLabel(tr("Sensor"), this));

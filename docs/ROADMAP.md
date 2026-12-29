@@ -30,12 +30,12 @@ giving known centripetal acceleration).
 ## 0.3 Viewer and sensor placement
 
 *Status:* the batch placement study and its report are done
-([PLACEMENT_STUDY.md](PLACEMENT_STUDY.md)); a first Qt viewer is written (stick-figure replay with
-orbit camera, sensor dots, accelerometer plot, play/pause/scrub) but **has never been compiled or
+([PLACEMENT_STUDY.md](PLACEMENT_STUDY.md)); a first Qt viewer is written (replay with the skeleton
+meshes or a stick figure, orbit camera, sensor dots, accelerometer plot, play/pause/scrub) but **has never been compiled or
 run by its author**: Qt is unavailable in the development sandbox, so the first CI run is the first
 test. Its geometry (bones, camera projection) lives in Qt-free `core/src/scene.cpp` and is unit
-tested. Not done: the real skeleton meshes in the viewer, interactive sensor placement, gyroscope
-plots.
+tested. Not done: interactive sensor placement, gyroscope plots, swinging arms (the arms are rigid with
+the trunk).
 
 - Skeleton viewer with playback (stick figure first; STL meshes later).
 - Place virtual sensors interactively; plot accelerometer and gyroscope signals.
