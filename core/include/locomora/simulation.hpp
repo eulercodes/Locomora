@@ -22,6 +22,15 @@ struct WalkRecording {
   std::vector<SensorRecording> sensors;
 };
 
+/// A walk together with the body motion it was measured on (the viewer replays the motion).
+struct WalkReplay {
+  WalkRecording recording;
+  Trajectory trajectory;
+};
+
+/// Same as simulate_walk() but also returns the trajectory. The recording is identical.
+[[nodiscard]] WalkReplay simulate_walk_with_motion(const SimulationConfig& cfg, int walk_index);
+
 /// Throws ConfigError for an unknown backend and std::invalid_argument for invalid walk
 /// parameters (reported by the backend).
 [[nodiscard]] WalkRecording simulate_walk(const SimulationConfig& cfg, int walk_index);

@@ -68,8 +68,9 @@ simulated and real signals** as a first-class feature ([docs/VALIDATION.md](docs
 `tools/make_example_figure.py`). The step-time asymmetry in the right-hand walk adds a stride-rate
 component and extra harmonics. These are model outputs, not measurements; see
 [docs/ANTHROPOMETRY.md](docs/ANTHROPOMETRY.md) for what the model gets wrong.* A screenshot of the
-Qt application is produced by CI (artifact `locomora-app-screenshot`); at 0.2 the window is still
-a placeholder, the viewer comes in 0.3.
+Qt application is produced by CI (artifact `locomora-app-screenshot`); the window now replays a simulated walk as a stick figure with sensor dots and an accelerometer
+plot. That viewer was written without being able to compile Qt, so treat it as unverified until CI
+is green.
 
 ## Sensor placement study
 

@@ -9,6 +9,7 @@ add_executable(locomora_tests
   test_imu.cpp
   test_config.cpp
   test_simulation.cpp
+  test_scene.cpp
   test_backend.cpp
   test_version.cpp)
 target_include_directories(locomora_tests SYSTEM PRIVATE ${PROJECT_SOURCE_DIR}/third_party/doctest)

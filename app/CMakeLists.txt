@@ -7,7 +7,12 @@ qt_standard_project_setup()
 qt_add_executable(locomora-gui WIN32 MACOSX_BUNDLE
   main.cpp
   main_window.cpp
-  main_window.hpp)
+  main_window.hpp
+  playback.hpp
+  signal_plot.cpp
+  signal_plot.hpp
+  viewer_widget.cpp
+  viewer_widget.hpp)
 
 target_link_libraries(locomora-gui PRIVATE Locomora::core Qt6::Widgets)
 locomora_set_warnings(locomora-gui LENIENT)

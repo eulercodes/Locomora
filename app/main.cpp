@@ -24,6 +24,11 @@ int main(int argc, char* argv[]) {
       QStringLiteral("smoke-test"),
       QStringLiteral("Create and show the main window, then exit with status 0 (used by CI)."));
   parser.addOption(smoke_option);
+  const QCommandLineOption time_option(
+      QStringLiteral("screenshot-time"),
+      QStringLiteral("With --screenshot: replay time in seconds to show (default 1.2)."),
+      QStringLiteral("seconds"), QStringLiteral("1.2"));
+  parser.addOption(time_option);
   const QCommandLineOption screenshot_option(
       QStringLiteral("screenshot"),
       QStringLiteral("Render the main window to a PNG file, then exit (used by CI)."),
@@ -38,6 +43,7 @@ int main(int argc, char* argv[]) {
     QTimer::singleShot(0, &app, &QCoreApplication::quit);
   }
   if (parser.isSet(screenshot_option)) {
+    window.pause_at(parser.value(time_option).toDouble());
     const QString path = parser.value(screenshot_option);
     QTimer::singleShot(200, &window, [&window, path] {
       const bool saved = window.grab().save(path);

@@ -7,6 +7,11 @@ follows [Semantic Versioning](https://semver.org/) (pre-1.0: minor versions may 
 ## [Unreleased]
 
 ### Added
+- Qt viewer (untested until CI): replay of a generated walk as a 3D stick figure (QPainter, no
+  OpenGL), orbit/zoom, virtual sensors, accelerometer plot with cursor, File > Open configuration,
+  new random seed. `locomora-gui --screenshot FILE --screenshot-time SECONDS`.
+- `simulate_walk_with_motion()` returns the trajectory with the recording; `scene.hpp` holds the
+  viewer geometry (bones, sensor positions, orbit camera) with unit tests.
 - `python -m locomora.compare`: loads a real IMU CSV (unit and time-unit detection), computes
   orientation-invariant window features and compares their distributions and the vertical
   spectrum with simulated walks. Tested on stand-in data only. See docs/SIM_VS_REAL.md.

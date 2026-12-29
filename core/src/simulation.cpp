@@ -10,7 +10,7 @@
 
 namespace locomora {
 
-WalkRecording simulate_walk(const SimulationConfig& cfg, int walk_index) {
+WalkReplay simulate_walk_with_motion(const SimulationConfig& cfg, int walk_index) {
   if (walk_index < 0 || walk_index >= cfg.walks) {
     throw std::out_of_range("simulate_walk: walk index out of range");
   }
@@ -20,7 +20,7 @@ WalkRecording simulate_walk(const SimulationConfig& cfg, int walk_index) {
   }
 
   const Rng walk_rng = Rng(cfg.seed).split(static_cast<std::uint64_t>(walk_index));
-  const GeneratedWalk motion = backend->generate(cfg.request, walk_rng.split(1));
+  GeneratedWalk motion = backend->generate(cfg.request, walk_rng.split(1));
 
   WalkRecording rec;
   rec.index = walk_index;
@@ -33,7 +33,11 @@ WalkRecording simulate_walk(const SimulationConfig& cfg, int walk_index) {
     s.imu = simulate_imu(motion.trajectory, s.mount, cfg.imu, walk_rng.split(100 + k));
     rec.sensors.push_back(std::move(s));
   }
-  return rec;
+  return WalkReplay{std::move(rec), std::move(motion.trajectory)};
+}
+
+WalkRecording simulate_walk(const SimulationConfig& cfg, int walk_index) {
+  return simulate_walk_with_motion(cfg, walk_index).recording;
 }
 
 }  // namespace locomora
