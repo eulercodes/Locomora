@@ -43,6 +43,8 @@ by a script and reproducible from a seed.
 
 ## 0.4 Sim-vs-real comparison
 
+*Status: tooling done (`python -m locomora.compare`, see [SIM_VS_REAL.md](SIM_VS_REAL.md)); not yet run on a public dataset.*
+
 - Import real IMU recordings (CSV first).
 - Compare distributions of simulated and real signals: spectra, stride-time statistics, step
   regularity, amplitude, per-axis moments.

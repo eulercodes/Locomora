@@ -77,6 +77,11 @@ a placeholder, the viewer comes in 0.3.
 current rigid-trunk model the sternum, upper-back and neck positions are statistically tied; see
 [docs/PLACEMENT_STUDY.md](docs/PLACEMENT_STUDY.md).
 
+## Simulation vs real data
+
+`python -m locomora.compare` compares a real IMU recording with the simulator and lists where they
+disagree. It has only been tested on stand-in data so far; see [docs/SIM_VS_REAL.md](docs/SIM_VS_REAL.md).
+
 ## Quick start
 
 You need a C++20 compiler, CMake 3.21+ and Ninja. The Qt app additionally needs Qt 6.4 or newer.

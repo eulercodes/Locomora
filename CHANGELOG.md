@@ -6,6 +6,11 @@ follows [Semantic Versioning](https://semver.org/) (pre-1.0: minor versions may 
 
 ## [Unreleased]
 
+### Added
+- `python -m locomora.compare`: loads a real IMU CSV (unit and time-unit detection), computes
+  orientation-invariant window features and compares their distributions and the vertical
+  spectrum with simulated walks. Tested on stand-in data only. See docs/SIM_VS_REAL.md.
+
 ### Changed
 - License changed from Apache-2.0 to MIT (all source headers, LICENSE, NOTICE, packaging metadata).
 
